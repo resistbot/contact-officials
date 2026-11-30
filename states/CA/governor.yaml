@@ -24,6 +24,9 @@ contact_form:
         - click_on:
               - value: "Topic"
                 selector: "button[role='combobox'][aria-label='Topic']"
+        - find:
+              # The option list renders in a portal; wait for it so the JS click isn't a silent no-op.
+              - selector: "[role='option']"
         - javascript:
               # Match the option by visible text; the list grows over time.
               - value: "document.querySelectorAll(\"[role='option']\").forEach(function(el) { if (el.textContent.trim().toUpperCase() === 'OTHER') { el.click(); } });"
@@ -72,6 +75,8 @@ contact_form:
         - click_on:
               - value: "State"
                 selector: "button[role='combobox'][aria-label='State']"
+        - find:
+              - selector: "[role='option']"
         - javascript:
               # Will always select CA.
               - value: "document.querySelectorAll(\"[role='option']\").forEach(function(el) { if (el.textContent.trim() === 'CA') { el.click(); } });"
