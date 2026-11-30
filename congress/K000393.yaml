@@ -1,65 +1,81 @@
-# Overrides contact-congress's K000393.yaml (Kennedy). The site dropped the
-# .recaptcha wrapper and .btn-primary button; a native reCAPTCHA v2 now renders
-# inline. If deliveries still fail at submit, check whether the widget loads
-# api.js at all -- it may be a static snapshot that breaks the form for humans too.
+# Overrides contact-congress's K000393.yaml (Kennedy). The live form is Gravity
+# Forms (form 3) at /contact/email-me/. /contact/email-me-form/ is a static
+# snapshot of the retired CreativeEngine form with no reCAPTCHA script and no
+# handler, so nothing submitted there is delivered.
+#
+# reCAPTCHA v2 renders in .ginput_recaptcha, not .g-recaptcha, so the sitekey is
+# read via recaptcha_selector (same pattern as states/HI/governor.yaml).
+# Success is the Gravity Forms confirmation container; the confirmation text is
+# unverified. If prod runs fail at success criteria, the form may be set to
+# redirect instead -- check the post-submit URL and switch to a body match.
 bioguide:  K000393
 contact_form:
   method: post
-  action: ""
+  action: /contact/email-me/
   steps:
-    - visit: "https://www.kennedy.senate.gov/public/email-me-form"
+    - visit: "https://www.kennedy.senate.gov/contact/email-me/"
+    - find:
+        - selector: "#gform_3"
     - fill_in:
-        - name: "field_472D11A0-26BE-4451-9B65-F206AE29D442"
-          selector: "#field_472D11A0-26BE-4451-9B65-F206AE29D442"
+        - name: input_4.3
+          selector: "#input_3_4_3"
           value: $NAME_FIRST
           required: true
-        - name: "field_BCFA24AF-DF9B-417C-B381-337BEF9FFEA2"
-          selector: "#field_BCFA24AF-DF9B-417C-B381-337BEF9FFEA2"
+        - name: input_4.6
+          selector: "#input_3_4_6"
           value: $NAME_LAST
           required: true
-        - name: "field_AD945778-856F-431D-89C4-542FBD48196B"
-          selector: "#field_AD945778-856F-431D-89C4-542FBD48196B"
+        - name: input_5.1
+          selector: "#input_3_5_1"
           value: $ADDRESS_STREET
           required: true
-        - name: "field_FE88A921-425E-4FD6-867A-243B0B7D376B"
-          selector: "#field_FE88A921-425E-4FD6-867A-243B0B7D376B"
+        - name: input_5.2
+          selector: "#input_3_5_2"
+          value: $ADDRESS_STREET_2
+          required: false
+        - name: input_5.3
+          selector: "#input_3_5_3"
           value: $ADDRESS_CITY
           required: true
-        - name: "field_D41DE3B9-A421-4819-AE98-C1774E8C4171"
-          selector: "#field_D41DE3B9-A421-4819-AE98-C1774E8C4171"
+        - name: input_5.4
+          selector: "#input_3_5_4"
+          value: $ADDRESS_STATE_POSTAL_ABBREV
+          required: true
+        - name: input_5.5
+          selector: "#input_3_5_5"
           value: $ADDRESS_ZIP5
           required: true
-        - name: "field_6EA0C046-693D-49D1-BECF-C50679457EF1"
-          selector: "#field_6EA0C046-693D-49D1-BECF-C50679457EF1"
+        - name: input_6
+          selector: "#input_3_6"
+          value: $PHONE
+          required: true
+        - name: input_7
+          selector: "#input_3_7"
           value: $EMAIL
           required: true
-        - name: "field_72B283C8-A3DA-4392-9238-D77F71BBDE12"
-          selector: "#field_72B283C8-A3DA-4392-9238-D77F71BBDE12"
+        - name: input_9
+          selector: "#input_3_9"
           value: $SUBJECT
           required: true
-        - name: "field_51E3C368-B801-4DE3-87C7-BA4F503FD791"
-          selector: "#field_51E3C368-B801-4DE3-87C7-BA4F503FD791"
+        - name: input_11
+          selector: "#input_3_11"
           value: $MESSAGE
           required: true
     - select:
-        - name: "field_D650E60D-8621-4813-A63C-0C0145EE10B3"
-          selector: "#field_D650E60D-8621-4813-A63C-0C0145EE10B3"
+        - name: input_4.2
+          selector: "#input_3_4_2"
           value: $NAME_PREFIX
-          required: true
+          required: false
           options:
+            - Dr.
+            - Miss
             - Mr.
             - Mrs.
             - Ms.
-            - Dr.
-            - Dr. and Mrs.
-            - Reverend
-            - Sister
-            - Pastor
-            - The Honorable
-            - Representative
-            - Senator
-        - name: "field_DF8BEEC3-BBDA-44E5-8A19-2D1CA6AA181C"
-          selector: "#field_DF8BEEC3-BBDA-44E5-8A19-2D1CA6AA181C"
+            - Prof.
+            - Rev.
+        - name: input_10
+          selector: "#input_3_10"
           value: $TOPIC
           required: true
           options:
@@ -101,16 +117,13 @@ contact_form:
             Women's Issues: Women's Issues
             OTHER: OTHER
     - javascript:
-        - value: document.querySelector("#field_51E3C368-B801-4DE3-87C7-BA4F503FD791").value = document.querySelector("#field_51E3C368-B801-4DE3-87C7-BA4F503FD791").value.replace(/"/g, '');
+        - value: document.querySelector("#input_3_11").value = document.querySelector("#input_3_11").value.replace(/"/g, '');
     - recaptcha:
         - value: true
+          recaptcha_selector: "#input_3_13"
     - click_on:
-        - selector: 'form[id^="form_"] input[type="submit"]'
-          value: Submit
-    - wait:
-        - value: 3
+        - value: Submit
+          selector: "#gform_submit_button_3"
   success:
-    headers:
-      status: 200
-    body:
-      contains: "Thank you"
+    timeout: 30
+    selector: "#gform_confirmation_message_3"
