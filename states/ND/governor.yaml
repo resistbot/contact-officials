@@ -41,5 +41,6 @@ contact_form:
       - value: Submit
         selector: "#InsertButton"
   success:
+    timeout: 20
     body:
       contains: "Your message has been sent"
