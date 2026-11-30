@@ -1,6 +1,10 @@
 # Overrides contact-congress's B001288.yaml (Booker). The newsletter radio
 # #newsletteraction-1 renders at opacity 0 and never becomes clickable; clicking
 # its label checks it.
+#
+# KNOWN GAP: the success string below also appears in the form's intro text
+# before submit, so this check passes whether or not the submit landed. Replace
+# it with the real post-submit confirmation text once one is captured.
 bioguide:  B001288
 contact_form:
   method: post
