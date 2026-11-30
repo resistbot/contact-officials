@@ -1,0 +1,126 @@
+# Rebuilt for the 2026 lee.senate.gov redesign (WordPress + Gravity Forms, form id 3,
+# "orbital" theme) at /contact/email-the-senator/. The old CreativeEngine field_<GUID>
+# ids and .recaptcha wrapper are gone. Captcha is a Google reCAPTCHA v2 checkbox
+# (explicit render, sitekey in .g-recaptcha[data-sitekey]), so the stock `recaptcha`
+# step works with no version/callback options. State is now a required select.
+bioguide:  L000577
+contact_form:
+  method: post
+  action: /contact/email-the-senator/
+  steps:
+    - visit: "https://www.lee.senate.gov/contact/email-the-senator/"
+    - find:
+        - selector: "#gform_3"
+    - fill_in:
+        - name: input_2
+          selector: "#input_3_2"
+          value: $NAME_FIRST
+          required: true
+        - name: input_3
+          selector: "#input_3_3"
+          value: $NAME_LAST
+          required: true
+        - name: input_4
+          selector: "#input_3_4"
+          value: $ADDRESS_STREET
+          required: true
+        - name: input_5
+          selector: "#input_3_5"
+          value: $ADDRESS_STREET_2
+          required: false
+        - name: input_6
+          selector: "#input_3_6"
+          value: $ADDRESS_CITY
+          required: true
+        - name: input_8
+          selector: "#input_3_8"
+          value: $ADDRESS_ZIP5
+          required: true
+        - name: input_9
+          selector: "#input_3_9"
+          value: $EMAIL
+          required: true
+        - name: input_10
+          selector: "#input_3_10"
+          value: $PHONE
+          required: false
+        - name: input_12
+          selector: "#input_3_12"
+          value: $MESSAGE
+          required: true
+          options:
+            max_length: 5000
+    - select:
+        - name: input_7
+          selector: "#input_3_7"
+          value: $ADDRESS_STATE_FULL
+          required: true
+        - name: input_11
+          selector: "#input_3_11"
+          value: $TOPIC
+          required: true
+          options:
+            Agriculture/Forestry: AGR
+            Appropriations: APPR
+            Animal Issues: ANI
+            Arts Humanities: ARTS
+            Banking: BANK
+            Boy Scout Letter: BOYSCOUT
+            Budget/Finance, Economy/Jobs: ECON
+            Commerce: COMM
+            Coronavirus: CV
+            Eagle Scout Letter: EAGSCOUT
+            Education: EDU
+            Energy Independence: ENERGY
+            Environment: ENV
+            Ethics: ETHICS
+            Executive Branch: EXEC
+            Foreign Affairs: FORAFF
+            General Government Concerns: GOV
+            Gun Rights: GUN
+            Healthcare: HEA
+            Housing: HOU
+            Immigration/Border Security: IMM
+            Indian Affairs: IND
+            Internet/Telecommunications: INT
+            Judiciary: JUD
+            Labor/Pensions: LAB
+            Letters of Congratulation: LOC
+            Military/Defense: DEF
+            National Security: NATSEC
+            Poverty/Welfare Reform: WEL
+            Public Lands: PUBLAND
+            Religion/Human Rights: RELIG
+            Science/NASA: SCI
+            Small Business: SMALLBUSINESS
+            Social Security: SSEC
+            Tax: TAX
+            Technology: TECH
+            Trade: TRADE
+            Transportation: TRA
+            Veterans: VET
+            Other: OTHER
+    # Native click on the radio is intercepted (smooth-scroll + custom styling); JS-click
+    # it first so the check step below sees it already selected and skips its own click.
+    - javascript:
+        - value: document.querySelector("#choice_3_15_0").click();
+    - check:
+        - name: input_15
+          selector: "#choice_3_15_0"
+          value: "N"
+    - javascript:
+        - value: document.querySelector("#input_3_12").value = document.querySelector("#input_3_12").value.replace(/"/g, '');
+    - find:
+        - selector: "#input_3_16"
+    - recaptcha:
+        - value: true
+    - javascript:
+        - value: document.querySelector("#gform_submit_button_3").click();
+    - wait:
+        - value: 3
+  success:
+    headers:
+      status: 200
+    body:
+      contains: Thank
+    timeout: 30

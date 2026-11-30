@@ -1,33 +1,21 @@
-# Selecting "Have Comment" on the first page results in a different second page depending on the subject selection:
-# - Most second pages will have a "Pro / Con" radio selection.
-# - Selecting "OTHER" topic presents a "subject field".
-# - Selecting "Scheduling - Request" presents an entirely different page with many options.
-
-# Selecting "Request for Help" on the first page results in a consistent second page
-# regardless of the topic chosen on the first page. In the config, we are
-# simply choosing "OTHER". The second page also includes constituent name and
-# address when "need help" is selected.
-
-# Technical Detail:
-# This form is implemented in React, so it's much more complicated to fiddle with the form.
-# We need to rely on `click` rather than editing form element values (there actually is no `form` here)
-# To inspect the dorpdowns, you need to delete the `focusout` events from the top-level container div
-# for each dropdown you need to inspect. Chrome can do this, it's not clear firefox can.
-# This will stop the dropdown from closing when you try to inspect the sub-elements.
-
+# Selecting "Request for Help" on page 1 gives a consistent flow for any topic;
+# the config chooses "OTHER". Page 2 has the (prefilled) subject + message,
+# page 3 has constituent name/address/email.
+#
+# Technical detail: Indigov replaced the old react-select form. The old URL
+# (forms.indigov.com/customers/californiagovernor/contact) now redirects to the
+# app.indigov.com/pub/webform/cagov/... form that gov.ca.gov/contact embeds as an
+# iframe. Dropdowns are Radix-style comboboxes (button[role=combobox] + [role=option]
+# list) with a hidden native <select>; options are matched by text so the growing
+# topic list doesn't shift ids.
+#
+# The new form is guarded by an invisible Cloudflare Turnstile, which Mercury cannot
+# solve. If submits fail there, the fix is a Turnstile step in Mercury, not this YAML.
+# The Next/Submit selector is class-based and breaks on a restyle.
 contact_form:
-    # Reproducibly fails at final submit with a backend 500
-    # ("An error occurred. Please try again soon.") from
-    # forms.indigov.com's /api/form endpoint. Confirmed via manual and
-    # automated runs -- form fills and reaches the final page correctly,
-    # submit is clicked, backend rejects every time. The submit button
-    # is guarded by an invisible reCAPTCHA Enterprise widget
-    # (grecaptcha.enterprise, size=invisible) that the page's own script
-    # executes automatically; this may be a risk-score rejection of
-    # automated browsers rather than a config problem. Not resolved.
     steps:
         # iframe in https://www.gov.ca.gov/contact/
-        - visit: "https://forms.indigov.com/customers/californiagovernor/contact"
+        - visit: "https://app.indigov.com/pub/webform/cagov/0b68784e-1d41-4b16-a005-207384cc5927/contact"
         - check:
               - name: "Wait for web app to load"
                 selector: "h1"
@@ -35,28 +23,29 @@ contact_form:
                 required: true
         - click_on:
               - value: "Topic"
-                selector: "#react-select-2-input"
+                selector: "button[role='combobox'][aria-label='Topic']"
+        - find:
+              # The option list renders in a portal; wait for it so the JS click isn't a silent no-op.
+              - selector: "[role='option']"
         - javascript:
-              # Topic option list grows over time, so the "OTHER" option's
-              # numeric id shifts (was option-27, now option-43). Match by
-              # visible text instead of a hardcoded id.
-              - value: "document.querySelectorAll(\"[id^='react-select-2-option']\").forEach(function(el) { if (el.textContent.trim().toUpperCase() === 'OTHER') { el.click(); } });"
+              # Match the option by visible text; the list grows over time.
+              - value: "document.querySelectorAll(\"[role='option']\").forEach(function(el) { if (el.textContent.trim().toUpperCase() === 'OTHER') { el.click(); } });"
         - check:
-              # This is an invalid id (the spaces) but this seems to "work"
               - name: "Reason radio button"
-                selector: "input[id='Request\ for\ Help']"
+                selector: "input[name='purpose'][value='Request for Help']"
                 value: "help"
                 required: true
         - click_on:
-              - value: "Continue"
-                selector: "form > button"
+              - value: "Next"
+                selector: "form button[class*='bg-[#20367C]']"
         - fill_in:
               - name: "message"
                 selector: "textarea[id='message']"
                 value: $MESSAGE
+                required: true
         - click_on:
-              - value: "Continue"
-                selector: "form > button"
+              - value: "Next"
+                selector: "form button[class*='bg-[#20367C]']"
         - fill_in:
               - name: "fname"
                 selector: "#firstName"
@@ -72,11 +61,11 @@ contact_form:
                 required: true
         - fill_in:
               - name: address
-                selector: "input[name='homeAddress1']"
+                selector: "#homeAddress1"
                 value: $ADDRESS_STREET
                 required: true
               - name: city
-                selector: "input[name='city']"
+                selector: "#city"
                 value: $ADDRESS_CITY
                 required: true
               - name: "zip"
@@ -85,15 +74,15 @@ contact_form:
                 required: true
         - click_on:
               - value: "State"
-                selector: "#react-select-3-input"
-        - click_on:
+                selector: "button[role='combobox'][aria-label='State']"
+        - find:
+              - selector: "[role='option']"
+        - javascript:
               # Will always select CA.
-              - value: "CA"
-                selector: "#react-select-3-option-5"
-
+              - value: "document.querySelectorAll(\"[role='option']\").forEach(function(el) { if (el.textContent.trim() === 'CA') { el.click(); } });"
         - click_on:
               - value: "Submit"
-                selector: "form > button"
+                selector: "form button[class*='bg-[#20367C]']"
     success:
         body:
             contains: "You have successfully sent your message."

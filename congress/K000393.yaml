@@ -1,0 +1,129 @@
+# Overrides contact-congress's K000393.yaml (Kennedy). The live form is Gravity
+# Forms (form 3) at /contact/email-me/. /contact/email-me-form/ is a static
+# snapshot of the retired CreativeEngine form with no reCAPTCHA script and no
+# handler, so nothing submitted there is delivered.
+#
+# reCAPTCHA v2 renders in .ginput_recaptcha, not .g-recaptcha, so the sitekey is
+# read via recaptcha_selector (same pattern as states/HI/governor.yaml).
+# Success is the Gravity Forms confirmation container; the confirmation text is
+# unverified. If prod runs fail at success criteria, the form may be set to
+# redirect instead -- check the post-submit URL and switch to a body match.
+bioguide:  K000393
+contact_form:
+  method: post
+  action: /contact/email-me/
+  steps:
+    - visit: "https://www.kennedy.senate.gov/contact/email-me/"
+    - find:
+        - selector: "#gform_3"
+    - fill_in:
+        - name: input_4.3
+          selector: "#input_3_4_3"
+          value: $NAME_FIRST
+          required: true
+        - name: input_4.6
+          selector: "#input_3_4_6"
+          value: $NAME_LAST
+          required: true
+        - name: input_5.1
+          selector: "#input_3_5_1"
+          value: $ADDRESS_STREET
+          required: true
+        - name: input_5.2
+          selector: "#input_3_5_2"
+          value: $ADDRESS_STREET_2
+          required: false
+        - name: input_5.3
+          selector: "#input_3_5_3"
+          value: $ADDRESS_CITY
+          required: true
+        - name: input_5.4
+          selector: "#input_3_5_4"
+          value: $ADDRESS_STATE_POSTAL_ABBREV
+          required: true
+        - name: input_5.5
+          selector: "#input_3_5_5"
+          value: $ADDRESS_ZIP5
+          required: true
+        - name: input_6
+          selector: "#input_3_6"
+          value: $PHONE
+          required: true
+        - name: input_7
+          selector: "#input_3_7"
+          value: $EMAIL
+          required: true
+        - name: input_9
+          selector: "#input_3_9"
+          value: $SUBJECT
+          required: true
+        - name: input_11
+          selector: "#input_3_11"
+          value: $MESSAGE
+          required: true
+    - select:
+        - name: input_4.2
+          selector: "#input_3_4_2"
+          value: $NAME_PREFIX
+          required: false
+          options:
+            - Dr.
+            - Miss
+            - Mr.
+            - Mrs.
+            - Ms.
+            - Prof.
+            - Rev.
+        - name: input_10
+          selector: "#input_3_10"
+          value: $TOPIC
+          required: true
+          options:
+            2nd Amendment: 2nd Amendment
+            Abortion: Abortion
+            Agriculture: Agriculture
+            Animal Welfare: Animal Welfare
+            Appropriations: Appropriations
+            Banking: Banking
+            Budget: Budget
+            Civil Rights: Civil Rights
+            Congratulations: Congratulations
+            Corruption: Corruption
+            Crime: Crime
+            Defense/Military: Defense/Military
+            Economy: Economy
+            Education: Education
+            Energy: Energy
+            Environment: Environment
+            Family Issues: Family Issues
+            FEMA: FEMA
+            Flood Insurance: Flood Insurance
+            Foreign Affairs: Foreign Affairs
+            Healthcare: Healthcare
+            Homeland Security: Homeland Security
+            Housing: Housing
+            Immigration: Immigration
+            Insurance: Insurance
+            Judiciary: Judiciary
+            Labor: Labor
+            Natural Resources: Natural Resources
+            Pensions: Pensions
+            Small Businesses: Small Businesses
+            Social Security: Social Security
+            Taxes: Taxes
+            Telecommunications: Telecommunications
+            Trade: Trade
+            Transportation: Transportation
+            Women's Issues: Women's Issues
+            OTHER: OTHER
+    - javascript:
+        - value: document.querySelector("#input_3_11").value = document.querySelector("#input_3_11").value.replace(/"/g, '');
+    - recaptcha:
+        - value: true
+          recaptcha_selector: "#input_3_13"
+    - click_on:
+        - value: Submit
+          selector: "#gform_submit_button_3"
+  success:
+    timeout: 30
+    selector: "#gform_confirmation_message_3"
