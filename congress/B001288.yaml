@@ -2,9 +2,8 @@
 # #newsletteraction-1 renders at opacity 0 and never becomes clickable; clicking
 # its label checks it.
 #
-# KNOWN GAP: the success string below also appears in the form's intro text
-# before submit, so this check passes whether or not the submit landed. Replace
-# it with the real post-submit confirmation text once one is captured.
+# Success text is the post-submit confirmation. The shorter "Thank you for
+# reaching out" (upstream's) also appears in the form intro before submit.
 bioguide:  B001288
 contact_form:
   method: post
@@ -209,4 +208,4 @@ contact_form:
     headers:
       status: 200
     body:
-      contains: "Thank you for reaching out"
+      contains: "Thank you for reaching out to Senator Booker"
