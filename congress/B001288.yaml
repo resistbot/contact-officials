@@ -3,7 +3,8 @@
 # its label checks it.
 #
 # Success text is the post-submit confirmation. The shorter "Thank you for
-# reaching out" (upstream's) also appears in the form intro before submit.
+# reaching out" also appears in the form intro before submit, so it can't be used.
+# Upstream's newer version (injecting the form) doesn't fill cleanly in headless Chrome.
 bioguide:  B001288
 contact_form:
   method: post
