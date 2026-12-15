@@ -1,70 +1,90 @@
+# The governor's opinion form is an Adobe (AEM 6) adaptive form with an
+# invisible reCAPTCHA. The form reads the token from its captcha model, not the
+# response textarea, so the callback stores the token there and clears
+# af-recaptcha-execute, which stops the form running its own captcha on submit.
+# On success the form redirects to /contact-us/request-submitted.html.
 contact_form:
   steps:
-    - visit: "https://www2.illinois.gov/sites/gov/contactus/Pages/VoiceAnOpinion.aspx"
-    - select:
-        - name: "ctl00$ctl38$g_fdf3309f_ded6_4491_9e00_80be8fa571ca$Prefix_x0020_Name"
-          selector: "#ctl00_ctl38_g_fdf3309f_ded6_4491_9e00_80be8fa571ca_Prefix_x0020_Name"
-          value: $NAME_PREFIX
-          options:
-            "Mr.": "2"
-            "Ms.": "3"
-            "Mrs.": "1"
-            "Dr.": "5"
+    - visit: "https://gov.illinois.gov/contact-us/voice-an-opinion.html"
+    - find:
+        - selector: "#guideContainer-rootPanel-guidetextbox___widget"
     - fill_in:
-        - name: "ctl00$ctl38$g_fdf3309f_ded6_4491_9e00_80be8fa571ca$First_x0020_Name"
-          selector: "#ctl00_ctl38_g_fdf3309f_ded6_4491_9e00_80be8fa571ca_First_x0020_Name"
+        - name: "First Name"
+          selector: "#guideContainer-rootPanel-guidetextbox___widget"
           value: $NAME_FIRST
           required: true
-        - name: "ctl00$ctl38$g_fdf3309f_ded6_4491_9e00_80be8fa571ca$Last_x0020_Name"
-          selector: "#ctl00_ctl38_g_fdf3309f_ded6_4491_9e00_80be8fa571ca_Last_x0020_Name"
+        - name: "Last Name"
+          selector: "#guideContainer-rootPanel-guidetextbox_144720430___widget"
           value: $NAME_LAST
           required: true
-        - name: "ctl00$ctl38$g_fdf3309f_ded6_4491_9e00_80be8fa571ca$Address"
-          selector: "#ctl00_ctl38_g_fdf3309f_ded6_4491_9e00_80be8fa571ca_Address"
+        - name: "Address 1"
+          selector: "#guideContainer-rootPanel-guidetextbox_1716202134___widget"
           value: $ADDRESS_STREET
           required: true
-        - name: "ctl00$ctl38$g_fdf3309f_ded6_4491_9e00_80be8fa571ca$Address2"
-          selector: "#ctl00_ctl38_g_fdf3309f_ded6_4491_9e00_80be8fa571ca_Address2"
+        - name: "Address 2"
+          selector: "#guideContainer-rootPanel-guidetextbox_1923668691___widget"
           value: $ADDRESS_STREET_2
-        - name: "ctl00$ctl38$g_fdf3309f_ded6_4491_9e00_80be8fa571ca$City"
-          selector: "#ctl00_ctl38_g_fdf3309f_ded6_4491_9e00_80be8fa571ca_City"
+          required: false
+        - name: "City"
+          selector: "#guideContainer-rootPanel-guidetextbox_1649510354___widget"
           value: $ADDRESS_CITY
           required: true
-        - name: "ctl00$ctl38$g_fdf3309f_ded6_4491_9e00_80be8fa571ca$State"
-          selector: "#ctl00_ctl38_g_fdf3309f_ded6_4491_9e00_80be8fa571ca_State"
+        - name: "State"
+          selector: "#guideContainer-rootPanel-guidetextbox_546028925___widget"
           value: $ADDRESS_STATE_POSTAL_ABBREV
           required: true
-        - name: "ctl00$ctl38$g_fdf3309f_ded6_4491_9e00_80be8fa571ca$Zip"
-          selector: "#ctl00_ctl38_g_fdf3309f_ded6_4491_9e00_80be8fa571ca_Zip"
+        - name: "Zip Code"
+          selector: "#guideContainer-rootPanel-guidetextbox_1477944213___widget"
           value: $ADDRESS_ZIP5
           required: true
-        - name: "ctl00$ctl38$g_fdf3309f_ded6_4491_9e00_80be8fa571ca$Phone"
-          selector: "#ctl00_ctl38_g_fdf3309f_ded6_4491_9e00_80be8fa571ca_Phone"
+        - name: "Phone"
+          selector: "#guideContainer-rootPanel-guidetelephone___widget"
           value: $PHONE
-          required: false
-        - name: "ctl00$ctl38$g_fdf3309f_ded6_4491_9e00_80be8fa571ca$Email"
-          selector: "#ctl00_ctl38_g_fdf3309f_ded6_4491_9e00_80be8fa571ca_Email"
+          required: true
+        - name: "Email"
+          selector: "#guideContainer-rootPanel-guideemail___widget"
           value: $EMAIL
           required: true
-    - select:
-         # We skip the "Issue" selector; it is optional and defaults to "".
-         # This "Position" is required tho.
-        - name: "ctl00$ctl38$g_fdf3309f_ded6_4491_9e00_80be8fa571ca$Position"
-          selector: "#ctl00_ctl38_g_fdf3309f_ded6_4491_9e00_80be8fa571ca_Position"
-          value: "None"
-          required: true
-          options:
-            "Support": "Support"
-            "Oppose": "Oppose"
-            "None": "None"
-    - fill_in:
-        - name: "ctl00$ctl38$g_fdf3309f_ded6_4491_9e00_80be8fa571ca$Comment"
-          selector: "#ctl00_ctl38_g_fdf3309f_ded6_4491_9e00_80be8fa571ca_Comment"
+        - name: "Comment"
+          selector: "#guideContainer-rootPanel-guidetextbox_507153598___widget"
           value: $MESSAGE
           required: true
+    - select:
+        - name: "Subject"
+          selector: "#guideContainer-rootPanel-guidedropdownlist_2082364714___widget"
+          value: $TOPIC
+          required: true
+          options:
+            "agriculture": "Agriculture"
+            "animal welfare": "Animal Welfare"
+            "arts & humanities": "Arts & Humanities"
+            "budget": "Budget"
+            "business & economy": "Business & Economy"
+            "children's health & welfare": "Children's Health & Welfare"
+            "disability services": "Disability Services"
+            "education": "Education"
+            "energy & environment": "Energy & Environment"
+            "government reform & oversight": "Government Reform & Oversight"
+            "health & healthcare": "Health & Healthcare"
+            "human rights": "Human Rights"
+            "immigration": "Immigration"
+            "labor & employment": "Labor & Employment"
+            "public safety": "Public Safety"
+            "social services": "Social Services"
+            "senior services": "Senior Services"
+            "taxes": "Taxes"
+            "transportation & infrastructure": "Transportation & Infrastructure"
+            "veterans & military affairs": "Veterans & Military Affairs"
+            "voting": "Voting"
+            "other issues": "Other Issues"
+    - recaptcha:
+        - value: true
+          recaptcha_site_key: "6Lck7XslAAAAAJ-DksGaWsENSE5CMhAvbeBbwRaO"
+          callback: "(t=>{const e=$('#recaptchaInvisible');e.removeAttr('af-recaptcha-execute');guideBridge._resolveId(e.attr('modelId')).value={g_recaptcha_response:t,rcCloudServicePath:'gov-recaptcha'};})"
     - click_on:
         - value: "Submit"
-          selector: "#ctl00_ctl38_g_fdf3309f_ded6_4491_9e00_80be8fa571ca_SOIFeedbackSubmit"
+          selector: "#guideContainer-toolbar-submit___widget"
   success:
     body:
       contains: "Your message has been received"
+    timeout: 30
