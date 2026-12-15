@@ -1,6 +1,6 @@
-# Temporary override of unitedstates/contact-congress members/C001095.yaml (upstream c8daa4d5, 2026-12-09).
-# Upstream changed the success check to `contains: gform_confirmation_message`, a CSS class that never
-# appears as page text, so every submission timed out and Mercury resubmitted each letter up to 5 times.
+# Temporary override of unitedstates/contact-congress members/C001095.yaml (upstream c8daa4d5).
+# Upstream changed the success check to `contains: gform_confirmation_message`, a CSS class that
+# never appears as page text, so successful submissions can't be confirmed.
 # Only change from upstream: success check restored to `contains: Thank You`.
 # Delete this file once the fix is merged upstream.
 bioguide:  C001095
