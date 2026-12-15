@@ -19,7 +19,6 @@ contact_form:
           "QOL": "Quality of Life"
           "CASE": "Request for Assistance"
           "SCHED": "Scheduling Requests"
-          "TRANSPORT": "Traffic Safety"
           "TRANSPORT": "Transportation"
           "OTHER": "Other"
     - fill_in:
