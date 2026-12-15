@@ -1,36 +1,46 @@
+# The contact form on www.governor.nd.gov/contact-us is an iframe of a
+# Microsoft Power Pages portal (request.governor.nd.gov); the old #edit-* Drupal
+# selectors no longer exist and can never match inside the iframe, so visit the
+# portal directly. It has a Telerik RadCaptcha image captcha (solved via 2captcha
+# image path) and an off-screen honeypot (frm_pref_*) that must stay empty.
 contact_form:
   steps:
-    - visit: "https://www.governor.nd.gov/contact-us"
+    - visit: "https://request.governor.nd.gov/contact/"
     - fill_in:
       - name: "your_first_name"
-        selector: "#edit-your-first-name"
+        selector: "#tnd_firstname"
         value: $NAME_FIRST
         required: true
       - name: "last_name"
-        selector: "#edit-last-name"
+        selector: "#tnd_lastname"
         value: $NAME_LAST
         required: true
       - name: "email_address"
-        selector: "#edit-email-address"
+        selector: "#tnd_emailaddress"
         value: $EMAIL
         required: true
       - name: "phone_number"
-        selector: "#edit-phone-number"
+        selector: "#tnd_phonenumber"
         value: ""
         required: false
       - name: "subject"
-        selector: "#edit-subject"
+        selector: "#tnd_subject"
         value: $SUBJECT
         required: true
       - name: "comments"
-        selector: "#edit-comments"
+        selector: "#tnd_comments"
         value: $MESSAGE
         required: true
-    - wait:
-      - value: 7
+      - name: "captcha"
+        selector: "input[id$='_captcha_CaptchaTextBox']"
+        captcha_selector: "img[id$='_captcha_CaptchaImageUP']"
+        captcha_image_extension: "png"
+        value: $CAPTCHA_SOLUTION
+        required: true
     - click_on:
       - value: Submit
-        selector: "#edit-submit"
+        selector: "#InsertButton"
   success:
+    timeout: 20
     body:
       contains: "Your message has been sent"
