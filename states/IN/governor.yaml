@@ -1,213 +1,71 @@
+# The governor's office moved its opinion form to AccessGov. Every field id is
+# a random GUID that changes on each page load, so the first javascript step
+# tags each field with its label text (data-mercury-field) and the steps below
+# select on that. Dropdowns are vue-select widgets, not <select>s: type the
+# value, then click the highlighted option. $TOPIC only works on <select>, so
+# the issue area is "Other". There's no confirmation text to match yet, so
+# success is the submit button going away (it stays put on a validation error).
 contact_form:
   steps:
-    - visit: "https://www.in.gov/gov/2752.htm"
-    - select:
-        - name: "subject"
-          selector: "#subject"
+    - visit: "https://in.accessgov.com/gov/Forms/Page/gov/share-an-opinion/"
+    - find:
+        - selector: "label[for]"
+    - javascript:
+        - value: "document.querySelectorAll('label[for]').forEach(l=>{const e=document.getElementById(l.htmlFor); if(e) e.setAttribute('data-mercury-field', l.innerText.replace(/[*:]/g,'').trim());});"
+    - find:
+        - selector: "[data-mercury-field='Message']"
+    - fill_in:
+        - name: "Select an Issue Area"
+          selector: "[data-mercury-field='Select an Issue Area']"
           value: "Other"
           required: true
-          options:
-            "DOA": "Administration, Department of"
-            "ISDA": "Agriculture, Indiana State Department of"
-            "ATC": "Alcohol &amp; Tobacco Commission"
-            "Appeals, Court of": "Appeals, Court of"
-            "Attorney General": "Attorney General"
-            "Auditor of State": "Auditor of State"
-            "IEDC": "Business Development, Indiana"
-            "DCS": "Child Services, Department of"
-            "DCS-Child Support": "Child Services, Department of (Child Support)"
-            "Civil Rights Commission, Indiana": "Civil Rights Commission, Indiana"
-            "DOC": "Correction, Department of"
-            "Counter Terrorism and Security Council, Indiana": "Counter Terrorism and Security Council, Indiana"
-            "CJI": "Criminal Justice Institute"
-            "DFI": "Development Finance Authority, Indiana"
-            "EDUCATION": "Education, Department of"
-            "Election Division": "Election Division"
-            "IDEM": "Environmental Management, Department of"
-            "Ethics Commission, Indiana State": "Ethics Commission, Indiana State"
-            "Excise Police, Indiana State": "Excise Police, Indiana State"
-            "ISFC": "Fair, Indiana State"
-            "OFBCI": "Faith-based and Community Initiatives, Office of"
-            "FSSA": "Family and Social Services Administration"
-            "IGC": "Gaming Commission"
-            "Governor, Office of the": "Governor, Office of the"
-            "Governor’s Planning Council for People with Disabilities, Indiana": "Governor’s Planning Council for People with Disabilities, Indiana"
-            "Grain Buyers and Warehouse Licensing Agency, Indiana": "Grain Buyers and Warehouse Licensing Agency, Indiana"
-            "ISDH": "Health, Department of"
-            "ICHE": "Higher Education, Commission for"
-            "Higher Education Telecommunication System, Indiana": "Higher Education Telecommunication System, Indiana"
-            "Hispanic/Latino Affairs, Indiana Commission on": "Hispanic/Latino Affairs, Indiana Commission on"
-            "Historical Bureau, Indiana": "Historical Bureau, Indiana"
-            "DHS": "Homeland Security, Department of"
-            "House of Representatives": "House of Representatives"
-            "IHCDA": "Housing and Community Development Authority, Indiana"
-            "Inspector General": "Inspector General"
-            "Integrated Public Safety Commission": "Integrated Public Safety Commission"
-            "DOL": "Labor, Department of"
-            "Lottery": "Lottery, Hoosier"
-            "BMV": "Motor Vehicles, Bureau of"
-            "DNR": "Natural Resources, Department of"
-            "Protection and Advocacy Services": "Protection and Advocacy Services"
-            "Public Records, Indiana Commission": "Public Records, Indiana Commission"
-            "OCRA": "Rural Affairs, Office of"
-            "Rural Development Council, Indiana": "Rural Development Council, Indiana"
-            "Secretary of State": "Secretary of State"
-            "Senate": "Senate"
-            "Social Status of Black Males, Indiana Commission": "Social Status of Black Males, Indiana Commission"
-            "ISP": "State Police"
-            "OMB": "Teacher Retirement Fund, Indiana State"
-            "IOT": "Technology, Office of"
-            "ISDH-ITPC": "Tobacco Prevention and Cessation, Indiana"
-            "IOTD": "Tourism, Indiana Department of"
-            "Treasurer, Indiana State": "Treasurer, Indiana State"
-            "INDOT": "Transportation, Department of"
-            "OUCC": "Utility Consumer Counselor, Office of"
-            "IURC": "Utility Regulatory Commission"
-            "DVA": "Veteran Affairs, Department of"
-            "DWD - UNEMP - PROB": "Workforce Development, Department of"
-            "other": "Other"
-        - name: "prefix"
-          selector: "#prefix"
-          value: $NAME_PREFIX
-          options:
-            "Captain": "Captain"
-            "Chief": "Chief"
-            "Councilman": "Councilman"
-            "Councilwoman": "Councilwoman"
-            "Dame": "Dame"
-            "Doctor": "Doctor"
-            "Dr.": "Dr."
-            "Dr. and Mr.": "Dr. and Mr."
-            "Dr. and Mrs.": "Dr. and Mrs."
-            "Father": "Father"
-            "Friend": "Friend"
-            "Friends": "Friends"
-            "Miss": "Miss"
-            "Monsignor": "Monsignor"
-            "Mr.": "Mr."
-            "Mr. and Mrs.": "Mr. and Mrs."
-            "Mrs.": "Mrs."
-            "Ms.": "Ms."
-            "Pastor": "Pastor"
-            "Rabbi": "Rabbi"
-            "Rev.": "Rev."
-            "Reverend": "Reverend"
-            "Sir": "Sir"
-            "Sister": "Sister"
-            "The Honorable": "The Honorable"
+    - click_on:
+        - value: "Select an Issue Area option"
+          selector: ".vs__dropdown-option--highlight"
     - fill_in:
-        - name: "first"
-          selector: "#first"
+        - name: "First Name"
+          selector: "[data-mercury-field='First Name']"
           value: $NAME_FIRST
           required: true
-          options:
-            max_length: 25
-        - name: "last"
-          selector: "#last"
+        - name: "Last Name"
+          selector: "[data-mercury-field='Last Name']"
           value: $NAME_LAST
           required: true
-          options:
-            max_length: 25
-        - name: "street"
-          selector: "#street"
+        - name: "Street"
+          selector: "[data-mercury-field='Street']"
           value: $ADDRESS_STREET
           required: true
-          options:
-            max_length: 50
-        - name: "city"
-          selector: "#city"
+        - name: "City"
+          selector: "[data-mercury-field='City']"
           value: $ADDRESS_CITY
           required: true
-          options:
-            max_length: 50
-    - select:
-        - name: "state"
-          selector: "select[name='state']"
-          value: $ADDRESS_STATE_POSTAL_ABBREV
-          required: true
-          options:
-            "AL": "Alabama"
-            "AK": "Alaska"
-            "AZ": "Arizona"
-            "AR": "Arkansas"
-            "CA": "California"
-            "CO": "Colorado"
-            "CT": "Connecticut"
-            "DC": "Dist. of Col."
-            "DE": "Delaware"
-            "FL": "Florida"
-            "GA": "Georgia"
-            "HI": "Hawaii"
-            "ID": "Idaho"
-            "IL": "Illinois"
-            "IN": "Indiana"
-            "IA": "Iowa"
-            "KS": "Kansas"
-            "KY": "Kentucky"
-            "LA": "Louisiana"
-            "ME": "Maine"
-            "MD": "Maryland"
-            "MA": "Massachusetts"
-            "MI": "Michigan"
-            "MN": "Minnesota"
-            "MO": "Missouri"
-            "MS": "Mississippi"
-            "MT": "Montana"
-            "NE": "Nebraska"
-            "NV": "Nevada"
-            "NH": "New Hampshire"
-            "NJ": "New Jersey"
-            "NM": "New Mexico"
-            "NY": "New York"
-            "NC": "North Carolina"
-            "ND": "North Dakota"
-            "OH": "Ohio"
-            "OK": "Oklahoma"
-            "OR": "Oregon"
-            "PA": "Pennsylvania"
-            "RI": "Rhode Island"
-            "SC": "South Carolina"
-            "SD": "South Dakota"
-            "TN": "Tennessee"
-            "TX": "Texas"
-            "UT": "Utah"
-            "VT": "Vermont"
-            "VA": "Virginia"
-            "WA": "Washington"
-            "WV": "West Virginia"
-            "WI": "Wisconsin"
-            "WY": "Wyoming"
-            "AS": "American Samoa"
-            "FM": "Fed. States Micronesia"
-            "GU": "Guam"
-            "MH": "Marshall Islands"
-            "MP": "North Mariana Is."
-            "PR": "Puerto Rico"
-            "VI": "Virgin Islands"
-            "Other": "Other (Use Address Lines)"
-    - fill_in:
-        - name: "zip"
-          selector: "#zip"
+        - name: "Zip Code"
+          selector: "[data-mercury-field='Zip Code']"
           value: $ADDRESS_ZIP5
           required: true
-          options:
-            max_length: 5
-        # Phone is available, but not required by the form.  Here's the selector in case it's desired in the future.
-        - name: "phone"
-          selector: "#phone"
-          value: ""
-          options:
-            max_length: 15
-        - name: "email"
-          selector: "#email"
+        - name: "Email Address"
+          selector: "[data-mercury-field='Email Address']"
           value: $EMAIL
           required: true
-        - name: "message"
-          selector: "#message"
+        - name: "Home Phone Number"
+          selector: "[data-mercury-field='Home Phone Number']"
+          value: $PHONE
+          required: false
+        - name: "Message"
+          selector: "[data-mercury-field='Message']"
           value: $MESSAGE
           required: true
-    - javascript:
-        - value: document.querySelector("#submit-form").click();
+    - fill_in:
+        - name: "State"
+          selector: "[data-mercury-field='State']"
+          value: $ADDRESS_STATE_FULL
+          required: true
+    - click_on:
+        - value: "State option"
+          selector: ".vs__dropdown-option--highlight"
+    - click_on:
+        - value: "Submit"
+          selector: "button.df-save-and-continue-btn"
   success:
-    body:
-      contains: "Thank you for your email"
+    selector: "body:not(:has(button.df-save-and-continue-btn))"
+    timeout: 30
