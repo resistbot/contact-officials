@@ -1,37 +1,38 @@
 contact_form:
   steps:
-    - visit: "$META_OFFICIAL_URL"
+    # One contact form for the whole House; pick the representative by
+    # district (each option carries data-district, one member per district).
+    - visit: "https://house.utleg.gov/contact/"
+    - find:
+        - selector: "#leg-list option[data-district]"
+    - javascript:
+        - value: "var s = document.getElementById('leg-list'); var o = Array.prototype.find.call(s.options, function (x) { return x.getAttribute('data-district') === '$META_OFFICIAL_DISTRICT'; }); if (!o) { throw new Error('no representative listed for this district'); } s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true }));"
+    - javascript:
+        - value: "if (!document.querySelector('input[name=rep-email]').value) { throw new Error('representative not selected'); }"
     - fill_in:
         - name: your-name
           selector: "input[name=your-name]"
           value: $NAME_FULL
           required: true
-        - name: your-phone
-          selector: "input[name=your-phone]"
-          value: $PHONE
-          required: true
         - name: your-email
           selector: "input[name=your-email]"
           value: $EMAIL
           required: true
+        - name: zip-code
+          selector: "input[name=zip-code]"
+          value: $ADDRESS_ZIP5
+          required: true
         - name: your-subject
           selector: "input[name=your-subject]"
           value: $SUBJECT
-          required: true
-        - name: your-address
-          selector: "input[name=your-address]"
-          value: $ADDRESS_STREET_CITY_STATE
-          required: true
-        - name: your-zip
-          selector: "input[name=your-zip]"
-          value: $ADDRESS_ZIP5
-          required: true
         - name: your-message
           selector: "textarea[name=your-message]"
           value: $MESSAGE
           required: true
+          options:
+            max_length: 2000
     - click_on:
-        - selector: "input[value='Send Message']"
+        - selector: "input.wpcf7-submit"
   success:
-    body:
-      contains: "Thank you for your message."
+    selector: "form.wpcf7-form.sent"
+    timeout: 30

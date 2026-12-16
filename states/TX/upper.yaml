@@ -1,24 +1,18 @@
 contact_form:
   steps:
-    # Example: https://senate.texas.gov/member.php?d=14
-    # Example: https://senate.texas.gov/member.php?d=1
-    # (These forms are slightly different, thus the
-    # 'skip_if_element_not_present' below.)
-    - visit: "$META_OFFICIAL_URL"
+    # Member page by district, e.g. https://senate.texas.gov/member.php?d=1. Its
+    # "Contact the Office of Senator ..." link opens the member's e-mail form.
+    # A few senators don't offer one; those fail at this click.
+    - visit: "https://senate.texas.gov/member.php?d=$META_OFFICIAL_DISTRICT"
     - click_on:
-        - selector: "p.memmail > a"
+        - selector: "p.memmail-new > a"
+    - find:
+        - selector: "#memberForm #fname"
     - fill_in:
         - name: sender
           selector: "#sender"
           value: $EMAIL
           required: true
-        - name: prefix
-          selector: "#prefix"
-          value: $NAME_PREFIX
-          required: true
-          # Prefix is required on some senators' forms, and not present
-          # at all on others.
-          skip_if_element_not_present: true
         - name: fname
           selector: "#fname"
           value: $NAME_FIRST
@@ -30,9 +24,11 @@ contact_form:
         - name: phone1
           selector: "#phone1"
           value: $PHONE_AREA_CODE
+          required: false
         - name: phone2
           selector: "#phone2"
           value: $PHONE7
+          required: false
         - name: address1
           selector: "#address1"
           value: $ADDRESS_STREET
@@ -40,6 +36,7 @@ contact_form:
         - name: address2
           selector: "#address2"
           value: $ADDRESS_STREET_2
+          required: false
         - name: city
           selector: "#city"
           value: $ADDRESS_CITY
@@ -56,13 +53,17 @@ contact_form:
           selector: "#subject"
           value: $SUBJECT
           required: true
+          options:
+            max_length: 50
         - name: message
           selector: "#message"
           value: $MESSAGE
           required: true
+          options:
+            max_length: 12000
     - click_on:
-        - value: "SEND MESSAGE"
-          selector: "input.subm1"
+        - value: "Send"
+          selector: "#memberForm button.sform-send"
   success:
-    body:
-      contains: "The information you supplied was reported as having been successfully delivered."
+    selector: "body:not(:has(#memberForm))"
+    timeout: 30

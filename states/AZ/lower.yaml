@@ -1,9 +1,15 @@
-# This config is identical to AZ/upper.yaml.
+# This config matches AZ/upper.yaml apart from the roster it opens.
 contact_form:
   steps:
-    - visit: "$META_OFFICIAL_URL"
-    - click_on:
-        - selector: "a[href*='emailazleg/?legislatorId']"
+    # Stored member page URLs go stale when members change chambers or
+    # sessions, so start from the chamber roster instead. Its rows carry each
+    # member's hidden "LastFirst" name, district and email form link. Match on
+    # last name, using the district only to tell same-named members apart.
+    - visit: "https://www.azleg.gov/memberroster/?body=H"
+    - javascript:
+        - value: "var district = parseInt(`$META_OFFICIAL_DISTRICT`, 10); var norm = function (s) { return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z]/gi, '').toLowerCase(); }; var last = norm(`$META_OFFICIAL_LAST_NAME`); var rows = Array.prototype.filter.call(document.querySelectorAll('table[id$=Roster] tr'), function (r) { var span = r.querySelector('td span'); return span && r.querySelector('a[href*=emailazleg]') && norm(span.textContent).indexOf(last) === 0; }); if (rows.length > 1) { rows = rows.filter(function (r) { var a = r.querySelector('a.district-tooltip'); return a && parseInt(a.textContent, 10) === district; }); } var row = rows.length === 1 ? rows[0] : null; if (row) { window.location.href = row.querySelector('a[href*=emailazleg]').href; }"
+    - find:
+        - selector: "#contactForm #commentsText"
     - fill_in:
         - name: contact_name
           selector: "#contact_name"

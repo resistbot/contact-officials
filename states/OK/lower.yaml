@@ -1,104 +1,68 @@
 contact_form:
   steps:
-    # Example: https://www.okhouse.gov/Members/Contact.aspx?District=99
-    - visit: "https://www.okhouse.gov/Members/Contact.aspx?District=$META_OFFICIAL_DISTRICT"
+    # Each member's form is at https://www.okhouse.gov/contact?id=<site member id>.
+    # The member list page carries each member's district in its page data,
+    # so look up the id for this district there and open the form.
+    - visit: "https://www.okhouse.gov/representatives"
+    - javascript:
+        - value: "var n = '$META_OFFICIAL_DISTRICT'; var id = null; (function walk(o) { if (id || !o || typeof o !== 'object') return; if (o.__typename === 'MemberEntity' && o.attributes && o.attributes.district && o.attributes.district.data && o.attributes.district.data.attributes && String(o.attributes.district.data.attributes.number) === n) { id = o.id; return; } for (var k in o) walk(o[k]); })(JSON.parse(document.getElementById('__NEXT_DATA__').textContent)); if (id) { window.location.href = '/contact?id=' + id; }"
+    - find:
+        - selector: "input[name='constituent.firstName']"
     - fill_in:
-        - name: txtFirstName
-          selector: "#txtFirstName"
+        - name: firstName
+          selector: "input[name='constituent.firstName']"
           value: $NAME_FIRST
           required: true
-        - name: txtLastName
-          selector: "#txtLastName"
+        - name: lastName
+          selector: "input[name='constituent.lastName']"
           value: $NAME_LAST
           required: true
-        - name: txtAddress
-          selector: "#txtAddress"
+        - name: address1
+          selector: "input[name='constituent.address1']"
           value: $ADDRESS_STREET
           required: true
-        - name: txtCity
-          selector: "#txtCity"
+        - name: city
+          selector: "input[name='constituent.city']"
           value: $ADDRESS_CITY
           required: true
-    - select:
-        - name: ddlState
-          selector: "#ddlState"
+        - name: state
+          selector: "input[name='constituent.state']"
           value: $ADDRESS_STATE_POSTAL_ABBREV
-          options:
-            AL: AL
-            AK: AK
-            AZ: AZ
-            AR: AR
-            CA: CA
-            CO: CO
-            CT: CT
-            DE: DE
-            DC: DC
-            FL: FL
-            GA: GA
-            HI: HI
-            ID: ID
-            IL: IL
-            IN: IN
-            IA: IA
-            KS: KS
-            KY: KY
-            LA: LA
-            ME: ME
-            MD: MD
-            MA: MA
-            MI: MI
-            MN: MN
-            MS: MS
-            MO: MO
-            MT: MT
-            NE: NE
-            NV: NV
-            NH: NH
-            NJ: NJ
-            NM: NM
-            NY: NY
-            NC: NC
-            ND: ND
-            OH: OH
-            OK: OK
-            OR: OR
-            PA: PA
-            RI: RI
-            SC: SC
-            SD: SD
-            TN: TN
-            TX: TX
-            UT: UT
-            VT: VT
-            VA: VA
-            WA: WA
-            WV: WV
-            WI: WI
-            WY: WY
-    - fill_in:
-        - name: txtZipCode
-          selector: "#txtZipCode"
+          required: true
+        - name: zipCode
+          selector: "input[name='constituent.zipCode']"
           value: $ADDRESS_ZIP5
           required: true
-        - name: txtPhone
-          selector: "#txtPhone"
+        - name: phoneNumber
+          selector: "input[name='constituent.phoneNumber']"
           value: $PHONE
           required: true
-        - name: txtEmail
-          selector: "#txtEmail"
+        - name: emailAddress
+          selector: "input[name='constituent.emailAddress']"
           value: $EMAIL
           required: true
-        - name: txtSubject
-          selector: "#txtSubject"
+        - name: subject
+          selector: "input[name='subject']"
           value: $SUBJECT
           required: true
-        - name: txtBody
-          selector: "#txtBody"
+        - name: body
+          selector: "textarea[name='body']"
           value: $MESSAGE
           required: true
+    # On submit the page calls grecaptcha.execute(sitekey) and posts the token.
+    # Solve it, then have grecaptcha.execute return the solved token.
+    - javascript:
+        - value: "var i = document.createElement('input'); i.type = 'hidden'; i.name = 'mercury_recaptcha_token'; document.body.appendChild(i);"
+    - recaptcha:
+        - value: true
+          version: "V3"
+          v3_action: "submit"
+          recaptcha_site_key: "6Lc9sLgqAAAAAKzmrUNARBrsz0AimBR9TeP0o7ku"
+          response_selector: "mercury_recaptcha_token"
+          callback: "(t=>{grecaptcha.execute=function(){return Promise.resolve(t);};})"
     - click_on:
-        - value: Send E-Mail
-          selector: "#btnSend"
+        - value: "Send"
+          selector: "form:has(textarea[name='body']) button[type='submit']"
   success:
-    body:
-      contains: "Your message has been sent"
+    alert:
+      contains: "submitted successfully"

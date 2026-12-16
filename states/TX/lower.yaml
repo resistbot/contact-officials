@@ -1,72 +1,68 @@
 contact_form:
   steps:
-    # - visit: https://house.texas.gov/members/member-page/?district=49
-    - visit: "$META_OFFICIAL_URL"
+    # Member page by district, e.g. https://house.texas.gov/members/49. Its
+    # "Email" button opens the member's form at /members/<member id>/email.
+    - visit: "https://house.texas.gov/members/$META_OFFICIAL_DISTRICT"
     - click_on:
-        - selector: "h4.button-email > a"
-    - select:
-        - name: "prefix"
-          selector: "select[name=prefix]"
-          value: $NAME_PREFIX_NO_PERIOD
-          options:
-            "Mr": "Mr"
-            "Ms": "Ms"
-            "Miss": "Miss"
-            "Mrs": "Mrs"
-            "Rev": "Rev"
-            "Fr (Father)": "Fr"
-            "Dr (Doctor)": "Dr"
+        - selector: "div.usa-card__footer a[href$='/email']"
+    - find:
+        - selector: "#first_name"
     - fill_in:
-        - name: name_first
-          selector: "input[name=name_first]"
+        - name: first_name
+          selector: "#first_name"
           value: $NAME_FIRST
           required: true
-        - name: name_last
-          selector: "input[name=name_last]"
+        - name: last_name
+          selector: "#last_name"
           value: $NAME_LAST
           required: true
-        - selector: "input[name=business]"
-          value: "None"
-          required: true
         - name: address
-          selector: "input[name=address]"
+          selector: "#address"
           value: $ADDRESS_STREET
           required: true
         - name: address2
-          selector: "input[name=address2]"
+          selector: "#address2"
           value: $ADDRESS_STREET_2
+          required: false
         - name: city
-          selector: "input[name=city]"
+          selector: "#city"
           value: $ADDRESS_CITY
           required: true
         - name: state
-          selector: "input[name=state]"
+          selector: "#state"
           value: $ADDRESS_STATE_POSTAL_ABBREV
-          required: true
-        - name: zip
-          selector: "input[name=zip]"
+          required: false
+        - name: zipcode
+          selector: "#zipcode"
           value: $ADDRESS_ZIP5
           required: true
-        - name: phonezip
-          selector: "input[name=phonezip]"
-          value: $PHONE_AREA_CODE
-        - name: phonenum
-          selector: "input[name=phonenum]"
-          value: $PHONE7
+        - name: phone
+          selector: "#phone"
+          value: $PHONE
+          required: true
         - name: email
-          selector: "input[name=email]"
+          selector: "#email"
           value: $EMAIL
           required: true
         - name: subject
-          selector: "input[name=subject]"
+          selector: "#subject"
           value: $SUBJECT
-    - fill_in:
+          required: true
         - name: message
-          selector: "textarea[name=message]"
+          selector: "#message"
           value: $MESSAGE
           required: true
-    - click_on:
-        - selector: "input[type='submit'][name='Submit']"
+    # The page's submit handler runs reCAPTCHA v3, puts the token in the
+    # hidden recaptcha_token input and calls form.submit(). Do the same.
+    - recaptcha:
+        - value: true
+          version: "V3"
+          v3_action: "submit"
+          recaptcha_site_key: "6LeQVLAoAAAAAEBluovKdfR4seiVzys_Ij5J3Uco"
+          response_selector: "recaptcha_token"
+          callback: "(t=>t)"
+    - javascript:
+        - value: "document.getElementById('form').submit();"
   success:
-    body:
-      contains: "Thank You"
+    selector: "body:not(:has(#first_name))"
+    timeout: 30
