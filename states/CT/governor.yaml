@@ -1,6 +1,7 @@
 contact_form:
   steps:
-    - visit: "https://iqconnect.lmhostediq.com/iqextranet/EForm.aspx?__cid=lmhostedCTGov&__fid=100003"
+    # The form embedded on portal.ct.gov/governor/contact/email-governor-lamont.
+    - visit: "https://iqconnect.lmhostediq.com/iqextranet/EForm.aspx?__cid=lmhostedCTGov&__fid=100003&iframe=Y"
     - select:
         - name: "qi_1_prefix"
           selector: "#qi_1_prefix"
@@ -58,6 +59,14 @@ contact_form:
           selector: "#qi_3"
           value: $MESSAGE
           required: true
+    # A reCAPTCHA checkbox loads after the page; without it the first Submit
+    # raises "CAPTCHA is required" and never reaches the review page.
+    - find:
+        - selector: ".g-recaptcha[data-sitekey]"
+    - recaptcha:
+        - value: true
+          recaptcha_selector: ".g-recaptcha"
+          callback: "captchaSuccess"
     - click_on:
         - value: "Submit"
           selector: "input[type='submit'][id='btn_submit']"
