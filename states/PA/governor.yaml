@@ -228,5 +228,7 @@ contact_form:
         - value: "Submit"
           selector: "button.cmp-adaptiveform-button__widget[type='submit']"
   success:
-    selector: ".tyMessage"
+    # Submitting redirects to /form/governor/confirmation.html.
+    body:
+      contains: "successfully submitted"
     timeout: 30
