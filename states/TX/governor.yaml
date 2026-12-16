@@ -109,12 +109,19 @@ contact_form:
           selector: "#ContactDto_Comments"
           value: $MESSAGE
           required: true
+    # Mercury writes a V3 token into an <input>, but this page keeps it in a
+    # <textarea id="g-recaptcha-response">. Give Mercury an input to write to,
+    # then have the callback copy the token across and call the page's own
+    # onSubmit, which submits the form.
+    - javascript:
+        - value: "var i=document.createElement('input');i.type='hidden';i.name='mercury_recaptcha_token';document.getElementById('form').appendChild(i);"
     - recaptcha:
         - value: true
           version: "V3"
           v3_action: "submit"
-          callback: "onSubmit"
           recaptcha_selector: "button.g-recaptcha"
+          response_selector: "mercury_recaptcha_token"
+          callback: "(t=>{document.getElementById('g-recaptcha-response').value=t;onSubmit(t);})"
   success:
     body:
       contains: "Thank You for Contacting"
