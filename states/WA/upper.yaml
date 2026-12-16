@@ -1,64 +1,92 @@
 contact_form:
   steps:
+    # One senator per district; this page emails them directly.
     - visit: "https://app.leg.wa.gov/pbc/memberEmail/$META_OFFICIAL_DISTRICT/0"
+    - find:
+        - selector: "#street-address-txt"
+    - wait:
+        - value: 3
     - fill_in:
-        - name: "Address.Street"
-          selector: "#Address_Street"
+        - name: "Model.StreetAddress"
+          selector: "#street-address-txt"
           value: $ADDRESS_STREET
           required: true
-        - name: Address.City
-          selector: "#Address_City"
+        - name: "Model.AptSteUnit"
+          selector: "#aptSteUnit-txt"
+          value: $ADDRESS_STREET_2
+        - name: "Model.City"
+          selector: "#city-txt"
           value: $ADDRESS_CITY
           required: true
-        - name: "Address.State"
-          selector: "#Address_State"
+        - name: "Model.State"
+          selector: "#state-txt"
           value: $ADDRESS_STATE_POSTAL_ABBREV
           required: true
-        - name: "Address.Zip"
-          selector: "#Address_Zip"
+        - name: "Model.Zip"
+          selector: "#zip-txt"
           value: $ADDRESS_ZIP5
           required: true
     - click_on:
         - value: Verify District
-          selector: "#ValidateAddressButton"
-    - wait:
-        - value: 3
+          selector: "button[aria-label='Verify your legislative district']"
+    # Appears once the address is verified.
+    - find:
+        - selector: "#sendcopydistrictmembersno"
+    - click_on:
+        - value: "Don't copy the other district legislators"
+          selector: "label[for=sendcopydistrictmembersno]"
     - fill_in:
-        - name: FirstName
-          selector: "#FirstName"
+        - name: "Model.FirstName"
+          selector: "#firstname"
           value: $NAME_FIRST
           required: true
-        - name: LastName
-          selector: "#LastName"
+        - name: "Model.LastName"
+          selector: "#lastname"
           value: $NAME_LAST
           required: true
-        - name: Email
-          selector: "#Email"
+        - name: "Model.Email"
+          selector: "#email"
           value: $EMAIL
           required: true
-        - name: ConfirmEmail
-          selector: "#ConfirmEmail"
+        - name: "Model.ConfirmEmail"
+          selector: "#confirmemail"
           value: $EMAIL
           required: true
-        - name: PhoneNumber
-          selector: "#PhoneNumber"
+        - name: "Model.PhoneNumber"
+          selector: "#phonenumber"
           value: $PHONE_PARENTHESES
-        - name: CommentSubject
-          selector: "#CommentSubject"
+        - name: "Model.Subject"
+          selector: "#subject"
           value: $SUBJECT
           required: true
-        - name: Comment
-          selector: "#Comment"
+    # The message is a TinyMCE editor. Type it into a helper textarea, then
+    # copy it into the editor as paragraphs.
+    - javascript:
+        - value: "var t = document.createElement('textarea'); t.id = 'mercury_message'; t.style.cssText = 'position:fixed;top:0;left:0;width:300px;height:80px;z-index:99999'; document.body.appendChild(t);"
+    - fill_in:
+        - name: "Message"
+          selector: "#mercury_message"
           value: $MESSAGE
           required: true
-    - check:
-      - name: ''
-        selector: "label[for=ResponseRequested_True]"
-        value: ''
-        required: Yes
+    - javascript:
+        - value: "var ed = tinymce.get('messageEditor'); var helper = document.getElementById('mercury_message'); var html = helper.value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').split(/\\r?\\n/).map(function (l) { return '<p>' + l + '</p>'; }).join(''); ed.setContent(html); ed.fire('input'); ed.fire('change'); ed.save(); helper.remove();"
     - click_on:
-        - value: Submit Form
-          selector: "#FormSubmitButton"
+        - value: "Request a response"
+          selector: "label[for=request-response-yes]"
+    - find:
+        - selector: "#recaptcha-container iframe"
+    - recaptcha:
+        - value: true
+          # reCAPTCHA Enterprise (v2 checkbox); 2captcha needs enterprise=1.
+          enterprise: true
+          recaptcha_site_key: "6LcZw3EqAAAAAMDhUMPUjqJM-pboq16fduav7D-y"
+    # The form reads the token through window.recaptcha.getResponse().
+    - javascript:
+        - value: "window.recaptcha.getResponse = function () { return document.getElementById('g-recaptcha-response').value; };"
+    - click_on:
+        - value: Send email
+          selector: "button.btn-primary[type=submit]"
   success:
-    body:
-      contains: "Your e-mail was successfully sent."
+    # The form is replaced by a confirmation once the message is accepted.
+    selector: "body:not(:has(#subject))"
+    timeout: 30
