@@ -1,73 +1,92 @@
+# Indigov webform, embedded as an iframe on governor.arkansas.gov/interact/contact-the-governor/.
+# Three steps (contact, address, message) behind one Continue/Submit button;
+# each step waits for a field from the next. Dropdowns are MUI selects, not
+# <select>s: open the list, type the option text, press Enter.
+# The page runs its own invisible reCAPTCHA Enterprise on submit.
 contact_form:
   steps:
-    - visit: "https://governor.arkansas.gov/online-services/contact-the-governor/"
-    ### technically, nothing is required by this form.  it can be submitted completely blank.
-    - select:
-        - name: "input_1"
-          selector: "#input_7_1"
-          value: "Governor"
-          required: false
-          ## The prefix options are very limiting (Thanks Arkansas!)  By making required:false, if we can't match the correct prefix, we'll just use whatever the page shows, perhaps incorrectly, but the submission won't fail.
-        - name: "input_3"
-          selector: "#input_7_3"
-          value: $NAME_PREFIX
-          required: false
-          options:
-            "Mr.": "Mr."
-            "Ms.": "Ms."
-            "Mrs.": "Mrs."
-            "Other": "Other"
+    - visit: "https://forms.indigov.com/customers/arkansasgovernor/ad43be61-b148-4b0e-8835-b4a18bc5a011"
     - fill_in:
-        - name: "input_4.3"
-          selector: "#input_7_4_3"
+        - name: "name.firstName"
+          selector: "input[name='name.firstName']"
           value: $NAME_FIRST
-          required: false
-        - name: "input_4.6"
-          selector: "#input_7_4_6"
+          required: true
+        - name: "name.lastName"
+          selector: "input[name='name.lastName']"
           value: $NAME_LAST
-          required: false
-        - name: "input_5.1"
-          selector: "#input_7_5_1"
-          value: $ADDRESS_STREET
-          required: false
-        - name: "input_5.2"
-          selector: "#input_7_5_2"
-          value: $ADDRESS_STREET_2
-          required: false
-        - name: "input_5.3"
-          selector: "#input_7_5_3"
-          value: $ADDRESS_CITY
-          required: false
-        - name: "input_5.4"
-          selector: "#input_7_5_4"
-          value: $ADDRESS_STATE_FULL
-          required: false
-        - name: "input_5.5"
-          selector: "#input_7_5_5"
-          value: $ADDRESS_ZIP5
-          required: false
-    - select:
-        - name: "input_5.6"
-          selector: "#input_7_5_6"
-          value: "United States"
-          required: false
-    - fill_in:
-        - name: "input_6"
-          selector: "#input_7_6"
+          required: true
+        - name: "email"
+          selector: "input[name='email']"
           value: $EMAIL
-          required: false
-        - name: "input_7"
-          selector: "#input_7_7"
+          required: true
+        - name: "homePhone"
+          selector: "input[name='homePhone']"
           value: $PHONE
           required: false
-        - name: "input_14"
-          selector: "#input_7_14"
-          value: $MESSAGE
-          required: false
     - click_on:
-        - name: "submit"
-          value: "Submit"
-          selector: "#gform_submit_button_7"
+        - value: "Continue"
+          selector: "button[type='submit']"
+    - find:
+        - selector: "input[name='address.address1']"
+    - fill_in:
+        - name: "address.address1"
+          selector: "input[name='address.address1']"
+          value: $ADDRESS_STREET
+          required: true
+        - name: "address.address2"
+          selector: "input[name='address.address2']"
+          value: $ADDRESS_STREET_2
+          required: false
+        - name: "address.city"
+          selector: "input[name='address.city']"
+          value: $ADDRESS_CITY
+          required: true
+        - name: "address.zip"
+          selector: "input[name='address.zip']"
+          value: $ADDRESS_ZIP5
+          required: true
+    - click_on:
+        - value: "address.state dropdown"
+          selector: "div[role='combobox']:has(+ input[name='address.state'])"
+    # Typing into the open list jumps to the matching option; Enter picks it.
+    - fill_in:
+        - name: "address.state list"
+          selector: "ul[role='listbox']"
+          value: $ADDRESS_STATE_FULL
+          required: true
+    - fill_in:
+        - name: "address.state choose"
+          selector: "ul[role='listbox'] li:focus"
+          value: "\n"
+          required: true
+    - click_on:
+        - value: "Continue"
+          selector: "button[type='submit']"
+    - find:
+        - selector: "textarea[name='message']"
+    - click_on:
+        - value: "subject dropdown"
+          selector: "div[role='combobox']:has(+ input[name='subject'])"
+    # Typing into the open list jumps to the matching option; Enter picks it.
+    - fill_in:
+        - name: "subject list"
+          selector: "ul[role='listbox']"
+          value: "Policy & Legislation"
+          required: true
+    - fill_in:
+        - name: "subject choose"
+          selector: "ul[role='listbox'] li:focus"
+          value: "\n"
+          required: true
+    - fill_in:
+        - name: "message"
+          selector: "textarea[name='message']"
+          value: $MESSAGE
+          required: true
+    - click_on:
+        - value: "Submit"
+          selector: "button[type='submit']"
   success:
     body:
-      contains: "Thanks for contacting us"
+      contains: "received your message"
+    timeout: 30

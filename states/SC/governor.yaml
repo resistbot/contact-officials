@@ -1,133 +1,71 @@
+# The governor's contact form moved to AccessGov (linked from
+# governor.sc.gov/contact-governors-office).
+# Field ids are random GUIDs per load, so a JS step tags each field with its
+# label text (data-mercury-field). Dropdowns are type-ahead widgets: type, then
+# click the highlighted option. No confirmation text is known yet, so success
+# is the submit button going away (it stays on a validation error).
 contact_form:
   steps:
-    - visit: "https://iqconnect.lmhostediq.com/iqextranet/EForm.aspx?__cid=FSL_SC_GOV&__fid=100000"
+    - visit: "https://sc.accessgov.com/sc/Forms/Page/sc/sc-contactus/1"
+    - find:
+        - selector: "textarea"
+    - javascript:
+        - value: "document.querySelectorAll('label[for]').forEach(l=>{const e=document.getElementById(l.htmlFor); if(e) e.setAttribute('data-mercury-field', l.innerText.replace(/[*:]/g,'').trim());});"
     - fill_in:
-        - name: "qi_3_prefix"
-          selector: "#qi_3_prefix"
-          value: $NAME_PREFIX
-          required: false
-        - name: "qi_3_first_name"
-          selector: "#qi_3_first_name"
+        - name: "First Name"
+          selector: "[data-mercury-field='First Name']"
           value: $NAME_FIRST
           required: true
-        - name: "qi_3_last_name"
-          selector: "#qi_3_last_name"
+        - name: "Last Name"
+          selector: "[data-mercury-field='Last Name']"
           value: $NAME_LAST
           required: true
-        - name: "qi_3_addr_1"
-          selector: "#qi_3_addr_1"
-          value: $ADDRESS_STREET
-          required: true
-        - name: "qi_3_city"
-          selector: "#qi_3_city"
-          value: $ADDRESS_CITY
-          required: true
-        - name: "qi_3_zip"
-          selector: "#qi_3_zip"
-          value: $ADDRESS_ZIP5
-          required: false
-        - name: "qi_3_email"
-          selector: "#qi_3_email"
+        - name: "Email Address"
+          selector: "[data-mercury-field='Email Address']"
           value: $EMAIL
           required: true
-        - name: "qi_3_hphone"
-          selector: "#qi_3_hphone"
-          value: $PHONE
-          required: false
-        - name: "qi_7"
-          selector: "#qi_7"
+        - name: "Subject"
+          selector: "[data-mercury-field='Subject']"
           value: $SUBJECT
           required: true
-        - name: "qi_9"
-          selector: "#qi_9"
+        - name: "Comments"
+          selector: "[data-mercury-field='Comments']"
           value: $MESSAGE
           required: true
-    - select:
-        - name: "qi_3_state"
-          selector: "#qi_3_state"
+        - name: "Address Line 1"
+          selector: "[data-mercury-field='Address Line 1']"
+          value: $ADDRESS_STREET
+          required: false
+        - name: "Address Line 2"
+          selector: "[data-mercury-field='Address Line 2']"
+          value: $ADDRESS_STREET_2
+          required: false
+        - name: "City"
+          selector: "[data-mercury-field='City']"
+          value: $ADDRESS_CITY
+          required: false
+        - name: "Zip"
+          selector: "[data-mercury-field='Zip']"
+          value: $ADDRESS_ZIP5
+          required: false
+        - name: "Phone"
+          selector: "[data-mercury-field='Phone']"
+          value: $PHONE
+          required: false
+    - fill_in:
+        - name: "State"
+          selector: "[data-mercury-field='State']"
           value: $ADDRESS_STATE_FULL
           required: true
-          options:
-            "0_AL": "Alabama"
-            "1_AK": "Alaska"
-            "2_AS": "America Samoa"
-            "3_AZ": "Arizona"
-            "4_AR": "Arkansas"
-            "5_CA": "California"
-            "6_CO": "Colorado"
-            "7_CT": "Connecticut"
-            "8_DC": "D.C."
-            "9_D.C.": "D.C."
-            "10_DE": "Delaware"
-            "11_FM": "Federated States of Micronesia"
-            "12_FL": "Florida"
-            "13_FC": "Foreign Correspondence"
-            "14_GA": "Georgia"
-            "15_GU": "Guam"
-            "16_HI": "Hawaii"
-            "17_ID": "Idaho"
-            "18_IL": "Illinois"
-            "19_IN": "Indiana"
-            "20_IA": "Iowa"
-            "21_KS": "Kansas"
-            "22_KY": "Kentucky"
-            "23_LA": "Louisiana"
-            "24_ME": "Maine"
-            "25_MH": "Marshall Islands"
-            "26_MD": "Maryland"
-            "27_MA": "Massachusetts"
-            "28_MI": "Michigan"
-            "29_MN": "Minnesota"
-            "30_MS": "Mississippi"
-            "31_MO": "Missouri"
-            "32_MT": "Montana"
-            "33_NE": "Nebraska"
-            "34_NV": "Nevada"
-            "35_NH": "New Hampshire"
-            "36_NJ": "New Jersey"
-            "37_NM": "New Mexico"
-            "38_NY": "New York"
-            "39_NC": "North Carolina"
-            "40_ND": "North Dakota"
-            "41_MP": "Northern Mariana Islands"
-            "42_OH": "Ohio"
-            "43_OK": "Oklahoma"
-            "44_OR": "Oregon"
-            "45_PW": "Palau"
-            "46_PA": "Pennsylvania"
-            "47_PR": "Puerto Rico"
-            "48_RI": "Rhode Island"
-            "49_SC": "South Carolina"
-            "50_SD": "South Dakota"
-            "51_TN": "Tennessee"
-            "52_TX": "Texas"
-            "53_TT": "Trust Territory"
-            "54_UT": "Utah"
-            "55_VT": "Vermont"
-            "56_VI": "Virgin Islands"
-            "57_VA": "Virginia"
-            "58_WA": "Washington"
-            "59_WV": "West Virginia"
-            "60_WI": "Wisconsin"
-            "61_WY": "Wyoming"
-        - name: "qi_5"
-          selector: "#qi_5"
-          value: "7_OTHER"
-          required: true
-          options:
-            "0_BUDGET_TAXES": "Budget/Taxes"
-            "1_HEALTH": "Health"
-            "2_ENERGY_ENVIRONMENT": "Energy/Environment"
-            "3_INFRASTRUCTURE": "Infrastructure"
-            "4_COMMERCE_ECONDEVELOP": "Commerce/Economic Development"
-            "5_FEDERAL": "Federal"
-            "6_EDUC": "Education"
-            "7_OTHER": "Other"
-    - recaptcha:
-        - value: true
+    # The option list re-renders while filtering; let it settle before clicking.
+    - wait:
+        - value: 1
+    - click_on:
+        - value: "State option"
+          selector: ".vs__dropdown-option--highlight"
     - click_on:
         - value: "Submit"
-          selector: "#btn_submit"
+          selector: "button.df-save-and-continue-btn"
   success:
-    alert:
-      contains: "Thank You for contacting"
+    selector: "body:not(:has(button.df-save-and-continue-btn))"
+    timeout: 30

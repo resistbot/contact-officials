@@ -1,38 +1,81 @@
+# "Share Your Opinion" on gov.louisiana.gov/page/share-your-opinion embeds this
+# form in an iframe; load it directly. Like the other governor forms on this
+# platform, it confirms with an alert.
 contact_form:
   steps:
-    - visit: "http://gov.louisiana.gov/index.cfm/form/home/4"
+    - visit: "https://iqc.governor.la.gov/IQExtranet/EForm.aspx?__cid=FSL_LA_GOV&__fid=100002&iframe=Y"
     - fill_in:
-        - name: "firstName"
-          selector: "#field-288"
+        - name: "qi_1_first_name"
+          selector: "#qi_1_first_name"
           value: $NAME_FIRST
           required: true
-        - name: "lastName"
-          selector: "input[type='text'][name='lastName']"
-          value: "$NAME_LAST"
+        - name: "qi_1_last_name"
+          selector: "#qi_1_last_name"
+          value: $NAME_LAST
           required: true
-        - name: "email"
-          selector: "#field-289"
-          value: "$EMAIL"
+        - name: "qi_1_addr_1"
+          selector: "#qi_1_addr_1"
+          value: $ADDRESS_STREET
           required: true
-        - name: "f290"
-          selector: "#field-290"
+        - name: "qi_1_city"
+          selector: "#qi_1_city"
+          value: $ADDRESS_CITY
+          required: true
+        - name: "qi_1_zip"
+          selector: "#qi_1_zip"
+          value: $ADDRESS_ZIP5
+          required: true
+        - name: "qi_1_ADDR_CFLD_6"
+          selector: "#qi_1_ADDR_CFLD_6"
           value: $ADDRESS_COUNTY
           required: false
-    - check:
-        - name: "f291"
-          selector: "input[type='radio'][value='Other']"
-          value: "Other"
-          required: false
-    - fill_in:
-        - name: "f293"
-          selector: "#field-293"
+        - name: "qi_1_email"
+          selector: "#qi_1_email"
+          value: $EMAIL
+          required: true
+        - name: "qi_1_cphone"
+          selector: "#qi_1_cphone"
+          value: $PHONE
+          required: true
+        - name: "qi_3"
+          selector: "#qi_3"
           value: $MESSAGE
-          required: false #Yes, really.
-    - recaptcha:
-        - value: true
+          required: true
+          options:
+            max_length: 3000
+    - select:
+        - name: "qi_1_state"
+          selector: "#qi_1_state"
+          value: $ADDRESS_STATE_FULL
+          required: true
+          options: US_STATES
+        - name: "qi_2"
+          selector: "#qi_2"
+          value: $TOPIC
+          required: true
+          options:
+            "0_AGRICULTURE": "Agriculture / Forestry"
+            "1_ANIMALWELFARE": "Animal Welfare"
+            "2_COASTAL PROTECTION": "Coastal Protection and Restoration"
+            "3_CRIME": "Crime / Public Safety"
+            "4_DISASTERAID": "Disaster Recovery"
+            "5_ECONOMICDEV": "Economic Development"
+            "6_EDUCATION": "Education"
+            "7_ELDERLY PROTECTION": "Elderly"
+            "8_ELECTIONS": "Elections / Voting"
+            "9_ENERGY": "Energy"
+            "10_HEALTH CARE": "Health Care"
+            "11_PUBLICHEALTH": "Public Health (Education/Disease Control)"
+            "12_INSURANCE": "Insurance Policy"
+            "13_LOCALISSUES": "Local Issues (city/Parish)"
+            "14_NATURALRESOURCES": "Natural Resources"
+            "15_PARKS": "Parks and Public Lands"
+            "16_TRANSPORTATION": "Road, Bridges, and Infrastructure"
+            "17_TAX": "Taxes"
+            "18_VETERANS": "Veterans Issues"
     - click_on:
         - value: "Submit"
-          selector: "#btn-submit"
+          selector: "#btn_submit"
   success:
-    body:
-      contains: "Your email has been received and will be reviewed"
+    alert:
+      contains: "Thank"

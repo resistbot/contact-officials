@@ -1,6 +1,8 @@
 contact_form:
   steps:
-    - visit: "https://iqconnect.lmhostediq.com/iqextranet/EForm.aspx?__cid=FSL_WA_GOV&__fid=100021"
+    # The form on governor.wa.gov/contacting-governor/contacting-governors-office/send-gov-ferguson-e-message
+    # is this page in an iframe; load it directly.
+    - visit: "https://iqconnect.governor.wa.gov/iqextranet/EForm.aspx?__cid=FSL_WA_GOV&__fid=100110&iframe=Y"
     - fill_in:
         - name: qi_1_first_name
           selector: "#qi_1_first_name"
@@ -137,10 +139,13 @@ contact_form:
             "Veterans": "Veterans"
             "Workers' Compensation": "Workers' Compensation"
     - fill_in:
-        - name: qi_5
-          selector: "#qi_5"
+        - name: qi_6
+          selector: "#qi_6"
           value: $MESSAGE
           required: true
+    - check:
+        - name: "I am just leaving a comment"
+          selector: "#qi_7_0"
     - click_on:
         - value: Submit
           selector: "#btn_submit"

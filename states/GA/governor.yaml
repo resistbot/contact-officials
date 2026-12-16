@@ -4,7 +4,9 @@ contact_form:
     - select:
         - name: "please_select_which_agency_your_request_relates_to"
           selector: "#edit-please-select-which-agency-your-request-relates-to"
-          value: $TOPIC
+          # Letters are opinions on policy, so use "Legislature". The list is mostly state agencies, and some
+          # choices (Federal, Governor's Office) hide the message form entirely, so don't pick at random.
+          value: "LEGISLATION-STATE"
           required: true
           options:
             "1": "Child Protective Services"
@@ -67,12 +69,6 @@ contact_form:
           selector: "#edit-address-line-1"
           value: $ADDRESS_STREET
           required: true
-          options:
-            max_length: 255
-        - name: "address_line_2"
-          selector: "#edit-address-line-2"
-          value: $ADDRESS_STREET_2
-          required: false
           options:
             max_length: 255
         - name: "city"

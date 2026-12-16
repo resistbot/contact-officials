@@ -1,89 +1,107 @@
+# Indigov webform, embedded as an iframe on governor.state.nm.us/contact/contact-the-governor/.
+# Dropdowns are MUI selects, not <select>s: open the list, type the option
+# text, press Enter. Multi-step forms share one Continue/Submit button, so each
+# step waits for a field from the next. The page runs its own invisible
+# reCAPTCHA Enterprise on submit.
 contact_form:
   steps:
-    - visit: "https://www.governor.state.nm.us/contact-the-governor/"
+    - visit: "https://forms.indigov.com/customers/newmexicogovernor/e8157390-ee98-4a62-a4d6-edaeaa9b7628"
     - fill_in:
-        - name: "et_pb_contact_firstname_0"
-          selector: "#et_pb_contact_firstname_0"
+        - name: "firstName"
+          selector: "input[name='firstName']"
           value: $NAME_FIRST
           required: true
-        - name: "et_pb_contact_lastname_0"
-          selector: "#et_pb_contact_lastname_0"
+        - name: "lastName"
+          selector: "input[name='lastName']"
           value: $NAME_LAST
           required: true
-        - name: "et_pb_contact_address_0"
-          selector: "#et_pb_contact_address_0"
-          value: $ADDRESS_STREET
-          required: true
-        - name: "et_pb_contact_city_0"
-          selector: "#et_pb_contact_city_0"
-          value: $ADDRESS_CITY
-          required: true
-        - name: "et_pb_contact_state_0"
-          selector: "#et_pb_contact_state_0"
-          value: $ADDRESS_STATE_POSTAL_ABBREV
-          required: true
-        - name: "et_pb_contact_zip_0"
-          selector: "#et_pb_contact_zip_0"
-          value: $ADDRESS_ZIP5
-          required: true
-        - name: "et_pb_contact_email_0"
-          selector: "#et_pb_contact_email_0"
-          value:  $EMAIL
-          required: true
-        - name: "et_pb_contact_phonenumber_0"
-          selector: "#et_pb_contact_phonenumber_0"
-          value: $PHONE_DIGITS_ONLY
-          required: true
-    - select:
-        - name: "et_pb_contact_issue_0"
-          selector: "#et_pb_contact_issue_0"
-          value: "Other Issues"
-          required: true
-          options:
-            "Agriculture": "Agriculture"
-            "Budget": "Budget"
-            "Defense": "Defense"
-            "Education": "Education"
-            "Energy": "Energy"
-            "Environmental": "Environmental"
-            "Government Issues": "Government Issues"
-            "Health": "Health"
-            "Homeland Security": "Homeland Security"
-            "Immigration": "Immigration"
-            "International Relations": "International Relations"
-            "Judicial": "Judicial"
-            "Labor": "Labor"
-            "Social Issues": "Social Issues"
-            "Social Security": "Social Security"
-            "Taxes": "Taxes"
-            "Telecommunications": "Telecommunications"
-            "Transportation": "Transportation"
-            "Trade": "Trade"
-            "Veterans": "Veterans"
-            "Welfare": "Welfare"
-            "Other Issues": "Other Issues"
-    - fill_in:
-        - name: "et_pb_contact_message_0"
-          selector: "#et_pb_contact_message_0"
-          value: $MESSAGE
-          required: true
-    - select:
-        - name: "et_pb_contact_response_0"
-          selector: "#et_pb_contact_response_0"
-          value: "Yes please contact me"
-          required: true
-          options:
-            "Yes please contact me": "Yes please contact me"
-            "No I wanted to voice my opinion": "No I wanted to voice my opinion"
-    - fill_in:
-        - name: "et_pb_contact_captcha_0"
-          selector: "input[class='input et_pb_contact_captcha']"
-          captcha_selector: "span[class='et_pb_contact_captcha_question']"
-          captcha_append_guidance: " = ?"
-          value: $CAPTCHA_SOLUTION
+        - name: "homePhone"
+          selector: "input[name='homePhone']"
+          value: $PHONE
           required: true
     - click_on:
-        - selector: "button[class='et_pb_contact_submit et_pb_button']"
+        - value: "Continue"
+          selector: "button[type='submit']"
+    - find:
+        - selector: "input[name='address1']"
+    - fill_in:
+        - name: "address1"
+          selector: "input[name='address1']"
+          value: $ADDRESS_STREET
+          required: true
+        - name: "address2"
+          selector: "input[name='address2']"
+          value: $ADDRESS_STREET_2
+          required: false
+        - name: "city"
+          selector: "input[name='city']"
+          value: $ADDRESS_CITY
+          required: true
+        - name: "zip"
+          selector: "input[name='zip']"
+          value: $ADDRESS_ZIP5
+          required: true
+    - click_on:
+        - value: "state dropdown"
+          selector: "div[role='combobox']:has(+ input[name='state'])"
+    # Typing into the open list jumps to the matching option; Enter picks it.
+    - fill_in:
+        - name: "state list"
+          selector: "ul[role='listbox']"
+          value: $ADDRESS_STATE_FULL
+          required: true
+    - fill_in:
+        - name: "state choose"
+          selector: "ul[role='listbox'] li:focus"
+          value: "\n"
+          required: true
+    - click_on:
+        - value: "Continue"
+          selector: "button[type='submit']"
+    - find:
+        - selector: "textarea[name='message']"
+    - fill_in:
+        - name: "email"
+          selector: "input[name='email']"
+          value: $EMAIL
+          required: true
+    - click_on:
+        - value: "subject dropdown"
+          selector: "div[role='combobox']:has(+ input[name='subject'])"
+    # Typing into the open list jumps to the matching option; Enter picks it.
+    - fill_in:
+        - name: "subject list"
+          selector: "ul[role='listbox']"
+          value: "Other Issues"
+          required: true
+    - fill_in:
+        - name: "subject choose"
+          selector: "ul[role='listbox'] li:focus"
+          value: "\n"
+          required: true
+    - click_on:
+        - value: "wouldYouLikeAResponse dropdown"
+          selector: "div[role='combobox']:has(+ input[name='wouldYouLikeAResponse'])"
+    # Typing into the open list jumps to the matching option; Enter picks it.
+    - fill_in:
+        - name: "wouldYouLikeAResponse list"
+          selector: "ul[role='listbox']"
+          value: "No"
+          required: true
+    - fill_in:
+        - name: "wouldYouLikeAResponse choose"
+          selector: "ul[role='listbox'] li:focus"
+          value: "\n"
+          required: true
+    - fill_in:
+        - name: "message"
+          selector: "textarea[name='message']"
+          value: $MESSAGE
+          required: true
+    - click_on:
+        - value: "Submit"
+          selector: "button[type='submit']"
   success:
     body:
-      contains: "Thanks for contacting us"
+      contains: "received your message"
+    timeout: 30
