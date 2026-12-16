@@ -1,0 +1,201 @@
+# Temporary override of unitedstates/contact-congress members/W000802.yaml (upstream cce5d6fa).
+# Upstream waits for a span inside the Gravity Forms confirmation (#gform_confirmation_message_2 span),
+# which the confirmation no longer has, so every successful submission times out and is retried.
+# That step is removed, and success is the Gravity Forms confirmation element instead of its text.
+# Otherwise identical to upstream.
+bioguide: W000802
+contact_form:
+  method: post
+  action: "https://www.whitehouse.senate.gov/contact/email-sheldon"
+  steps:
+    - visit: "https://www.whitehouse.senate.gov/contact/email-sheldon"
+    - fill_in:
+        - name: input_3
+          selector: "#input_2_3"
+          value: $NAME_FIRST
+          required: true
+        - name: input_4
+          selector: "#input_2_4"
+          value: $NAME_LAST
+          required: true
+        - name: input_8.1
+          selector: "#input_2_8_1"
+          value: $ADDRESS_STREET
+          required: true
+        - name: input_8.3
+          selector: "#input_2_8_3"
+          value: $ADDRESS_CITY
+          required: true
+        - name: input_8.5
+          selector: "#input_2_8_5"
+          value: $ADDRESS_ZIP5
+          required: true
+        - name: input_9
+          selector: "#input_2_9"
+          value: $EMAIL
+          required: true
+        - name: input_9_2
+          selector: "#input_2_9_2"
+          value: $EMAIL
+          required: true
+        - name: input_10
+          selector: "#input_2_10"
+          value: $PHONE
+          required: true
+        - name: input_12
+          selector: "#input_2_12"
+          value: $SUBJECT
+          required: true
+        - name: input_13
+          selector: "#input_2_13"
+          value: $MESSAGE
+          required: true
+    - select:
+        - name: input_5
+          selector: "#input_2_5"
+          value: $NAME_PREFIX
+          required: false
+          options:
+            - Mr.
+            - Ms.
+            - Mrs.
+            - Mx.
+            - Mr. and Mrs.
+            - Dr.
+            - Prof.
+            - Senator
+            - Gov.
+            - Congressman
+            - Hon.
+            - Fr.
+            - Sister
+            - Rabbi
+            - Reverend
+            - Fleet Admiral
+            - Admiral
+            - Vice Admiral
+            - Rear Admiral (upper half)
+            - Rear Admiral (lower half)
+            - Captain
+            - Commander
+            - Lieutenant Commander
+            - Lieutenant
+            - Lieutenant, Junior Grade
+            - Ensign
+            - Master Chief Petty Officer of the Navy
+            - Master Chief Petty Officer
+            - Senior Chief Petty Officer
+            - Chief Petty Officer
+            - Petty Officer Second Class
+            - Petty Officer Third Class
+            - Seaman
+            - Seaman Apprentice
+            - Seaman Recruit
+            - Chief Warrant Officer
+            - Warrant Officer
+            - Sgt Major Of The Corps
+            - Sergeant Major
+            - Master Gunnery Sgt
+            - First Sergeant
+            - Master Sergeant
+            - Gunnery Sergeant
+            - Staff Sergeant
+            - Sergeant
+            - Corporal
+            - Lance Corporal
+            - Private First Class
+            - Private
+            - General of the Air Force
+            - General
+            - Lieutenant General
+            - Major General
+            - Brigadier General
+            - Colonel
+            - Lieutenant Colonel
+            - Major
+            - Captain
+            - First Lieutenant
+            - Second Lieutenant
+            - Chief Master Sergeant of the Air Force
+            - Command Chief Master Sergeant
+            - Chief Master Sergeant
+            - Senior Master Sergeant
+            - Technical Sergeant
+            - Senior Airman
+            - Airman First Class
+            - Airman
+            - Brother
+        - name: input_8.4
+          selector: "#input_2_8_4"
+          value: $ADDRESS_STATE_FULL
+          required: true
+          options:
+            - Alabama
+            - Alaska
+            - American Samoa
+            - Arizona
+            - Arkansas
+            - California
+            - Colorado
+            - Connecticut
+            - Delaware
+            - District of Columbia
+            - Florida
+            - Georgia
+            - Guam
+            - Hawaii
+            - Idaho
+            - Illinois
+            - Indiana
+            - Iowa
+            - Kansas
+            - Kentucky
+            - Louisiana
+            - Maine
+            - Maryland
+            - Massachusetts
+            - Michigan
+            - Minnesota
+            - Mississippi
+            - Missouri
+            - Montana
+            - Nebraska
+            - Nevada
+            - New Hampshire
+            - New Jersey
+            - New Mexico
+            - New York
+            - North Carolina
+            - North Dakota
+            - Northern Mariana Islands
+            - Ohio
+            - Oklahoma
+            - Oregon
+            - Pennsylvania
+            - Puerto Rico
+            - Rhode Island
+            - South Carolina
+            - South Dakota
+            - Tennessee
+            - Texas
+            - Utah
+            - U.S. Virgin Islands
+            - Vermont
+            - Virginia
+            - Washington
+            - West Virginia
+            - Wisconsin
+            - Wyoming
+            - Armed Forces Americas
+            - Armed Forces Europe
+            - Armed Forces Pacific
+    - javascript:
+        - value: document.querySelector("#input_2_13").value = document.querySelector("#input_2_13").value.replace(/"/g, '');
+        - value: "(function(){ var sels = ['.elementor-element-71a4f2e', 'footer.elementor-location-footer', '.sticky-header', '.jet-popup']; for (var i = 0; i < sels.length; i++) { var els = document.querySelectorAll(sels[i]); for (var j = 0; j < els.length; j++) { els[j].style.pointerEvents = 'none'; } } var b = document.querySelector('#gform_submit_button_2'); if (b) { b.style.position = 'relative'; b.style.zIndex = '2147483647'; } })();"
+    - click_on:
+        - value: Submit
+          selector: "#gform_submit_button_2"
+  success:
+    # Gravity Forms renders this only after accepting the submission.
+    selector: ".gform_confirmation_message"
+    timeout: 30
