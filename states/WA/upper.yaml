@@ -54,7 +54,7 @@ contact_form:
           required: true
         - name: "Model.PhoneNumber"
           selector: "#phonenumber"
-          value: $PHONE_PARENTHESES
+          value: $PHONE_DIGITS_ONLY  # the form only accepts digits, e.g. 3601112222
         - name: "Model.Subject"
           selector: "#subject"
           value: $SUBJECT
@@ -69,7 +69,7 @@ contact_form:
           value: $MESSAGE
           required: true
     - javascript:
-        - value: "var ed = tinymce.get('messageEditor'); var helper = document.getElementById('mercury_message'); var html = helper.value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').split(/\\r?\\n/).map(function (l) { return '<p>' + l + '</p>'; }).join(''); ed.setContent(html); ed.fire('input'); ed.fire('change'); ed.save(); helper.remove();"
+        - value: "var ed = tinymce.get('messageEditor'); var helper = document.getElementById('mercury_message'); var html = helper.value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').split(/\\r?\\n/).map(function (l) { return '<p>' + l + '</p>'; }).join(''); ed.setContent(html); ed.dispatch('input'); ed.dispatch('change'); ed.save(); helper.remove();"
     - click_on:
         - value: "Request a response"
           selector: "label[for=request-response-yes]"
@@ -83,6 +83,12 @@ contact_form:
     # The form reads the token through window.recaptcha.getResponse().
     - javascript:
         - value: "window.recaptcha.getResponse = function () { return document.getElementById('g-recaptcha-response').value; };"
+    # Send the message to the server again right before submitting; the first
+    # update sometimes doesn't stick, and the form rejects it as empty.
+    - javascript:
+        - value: "var ed = tinymce.get('messageEditor'); ed.dispatch('input'); ed.dispatch('change');"
+    - wait:
+        - value: 2
     - click_on:
         - value: Send email
           selector: "button.btn-primary[type=submit]"
