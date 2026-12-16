@@ -19,6 +19,8 @@ contact_form:
           selector: "[data-mercury-field='Select an Issue Area']"
           value: "Other"
           required: true
+    - wait:
+        - value: 1
     - click_on:
         - value: "Select an Issue Area option"
           selector: ".vs__dropdown-option--highlight"
@@ -60,6 +62,8 @@ contact_form:
           selector: "[data-mercury-field='State']"
           value: $ADDRESS_STATE_FULL
           required: true
+    - wait:
+        - value: 1
     - click_on:
         - value: "State option"
           selector: ".vs__dropdown-option--highlight"
