@@ -82,6 +82,7 @@ contact_form:
         - value: Submit
           selector: "input[id$='_SubmitButton']"
   success:
+    # Submitting redirects to ?Confirmation=true, which only says this.
     body:
-      contains: "thank you"
+      contains: "successfully been submitted"
     timeout: 30
