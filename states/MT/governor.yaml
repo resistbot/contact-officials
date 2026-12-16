@@ -1,33 +1,41 @@
 contact_form:
   steps:
-    - visit: "https://governor.mt.gov/Contact"
+    # "Share Your Opinion" on the Governor's ServiceNow portal (linked from governor.mt.gov/Contact)
+    - visit: "https://montana.servicenowservices.com/gov?id=sc_cat_item&sys_id=80efbfe91b8a5d100b73a8efe54bcbcd"
+    - find:
+        - selector: "#sp_formfield_please_share_your_comments_here"
     - fill_in:
-        - name: "Name"
-          selector: "input[name='Name']"
-          value: $NAME_FULL
+        - name: "First Name"
+          selector: "#sp_formfield_first_name"
+          value: $NAME_FIRST
           required: false
-        - name: "Email"
-          selector: "input[name='Email']"
-          value: $EMAIL
+        - name: "Last Name"
+          selector: "#sp_formfield_last_name"
+          value: $NAME_LAST
           required: false
-        - name: "Phone"
-          selector: "input[name='Phone']"
+        - name: "Phone Number"
+          selector: "#sp_formfield_phone_number"
           value: $PHONE
           required: false
-        - name: "Subject"
-          selector: "input[name='Subject']"
-          value: $SUBJECT
-          required: true
-        - name: "Message"
-          selector: "textarea[name='Message']"
+        - name: "Email"
+          selector: "#sp_formfield_email"
+          value: $EMAIL
+          required: false
+        - name: "Comments"
+          selector: "#sp_formfield_please_share_your_comments_here"
           value: $MESSAGE
+          required: true
+    - find:
+        - selector: ".g-recaptcha iframe"
     - recaptcha:
         - value: true
+          recaptcha_selector: ".g-recaptcha"
+    # The submit handler reads grecaptcha.getResponse(); return the solved token.
+    - javascript:
+        - value: "grecaptcha.getResponse = function () { return document.getElementById('g-recaptcha-response').value; };"
     - click_on:
         - value: "Submit"
-          selector: "input[type='submit'][value='Submit']"
-    - wait:
-        - value: 3
+          selector: "button[name='submit']"
   success:
-    body:
-      contains: "Thank you for contacting us"
+    selector: "body:not(:has(#sp_formfield_please_share_your_comments_here))"
+    timeout: 30

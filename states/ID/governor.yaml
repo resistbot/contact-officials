@@ -1,61 +1,67 @@
+# The governor's "Share an Opinion or Ask a Question" page is now a Gravity
+# Form (form 3); the old Contact Form 7 form and its reCAPTCHA are gone.
 contact_form:
   steps:
-    - visit: "https://gov.idaho.gov/contact-us/"
+    - visit: "https://gov.idaho.gov/contact/contact-us/"
     - fill_in:
-        - name: "first-name"
-          selector: "#user-first-name"
+        - name: "First Name"
+          selector: "#input_3_3"
           value: $NAME_FIRST
           required: true
-        - name: "last-name"
-          selector: "#user-last-name"
+        - name: "Last Name"
+          selector: "#input_3_4"
           value: $NAME_LAST
           required: true
-        - name: "addr1"
-          selector: "#user-address-line1"
+        - name: "Street Address"
+          selector: "#input_3_5_1"
           value: $ADDRESS_STREET
-          required: true
-        - name: "addr2"
-          selector: "#user-address-line2"
+          required: false
+        - name: "Address Line 2"
+          selector: "#input_3_5_2"
           value: $ADDRESS_STREET_2
           required: false
-        - name: "city"
-          selector: "#user-city"
+        - name: "City"
+          selector: "#input_3_5_3"
           value: $ADDRESS_CITY
-          required: true
-        - name: "zip-code"
-          selector: "#user-zipcode"
+          required: false
+        - name: "ZIP Code"
+          selector: "#input_3_5_5"
           value: $ADDRESS_ZIP5
+          required: false
+        - name: "Contact Phone"
+          selector: "#input_3_6"
+          value: $PHONE
           required: true
-        - name: "email"
-          selector: "#user-email"
+        - name: "Email Address"
+          selector: "#input_3_7"
           value: $EMAIL
           required: true
-        - name: "message"
-          selector: "#the-message"
+        - name: "Message"
+          selector: "#input_3_9"
           value: $MESSAGE
           required: true
     - select:
-        - name: "prefix"
-          selector: "#user-prefix"
+        - name: "Prefix"
+          selector: "#input_3_1"
           value: $NAME_PREFIX
           required: false
-        - name: "state"
-          selector: "#user-state"
-          value: $ADDRESS_STATE_FULL # Values are fully spelled out, no abbrev.
-          required: true
+          options:
+            "mr.": "Mr."
+            "mrs.": "Mrs."
+            "ms.": "Ms."
+            "dr.": "Dr."
+        - name: "State"
+          selector: "#input_3_5_4"
+          value: $ADDRESS_STATE_FULL
+          required: false
           options: US_STATES
-        - name: "topic"
-          selector: "#user-topic"
+        - name: "Message Topic"
+          selector: "#input_3_8"
           value: "Other"
           required: true
-    - recaptcha:
-        - value: true
-          version: "V3"
-          response_selector: "_wpcf7_recaptcha_response"
-          v3_action: "contactform"
     - click_on:
-        - value: "Send"
-          selector: ".wpcf7-submit"
+        - value: "Submit"
+          selector: "#gform_submit_button_3"
   success:
-    body:
-      contains: "Thank you for your message. It has been sent."
+    selector: "[id^='gform_confirmation_message']"
+    timeout: 20

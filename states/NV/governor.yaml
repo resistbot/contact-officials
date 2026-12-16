@@ -1,6 +1,7 @@
 contact_form:
   steps:
-    - visit: "https://iqconnect.lmhostediq.com/iqextranet/EForm.aspx?__cid=FSL_NV_GOV&__fid=100001"
+    # The form embedded on gov.nv.gov/constituent-services/contacting-the-governor/share-your-thoughts-with-the-governor/
+    - visit: "https://iqconnect.lmhostediq.com/iqextranet/EForm.aspx?__cid=FSL_NV_GOV&__fid=100001&iframe=Y"
     - fill_in:
         - name: "qi_2_prefix"
           selector: "#qi_2_prefix"
@@ -102,58 +103,40 @@ contact_form:
           selector: "#qi_2_email"
           value: $EMAIL
           required: true
-        - name: "qi_2_hphone"
-          selector: "#qi_2_hphone"
+        - name: "qi_2_email_confirm"
+          selector: "#qi_2_email_confirm"
+          value: $EMAIL
+          required: true
+        - name: "qi_2_cphone"
+          selector: "#qi_2_cphone"
           value: $PHONE
+          required: true
     - select:
         - name: "qi_3"
+          # "Does your message relate to proposed legislation?"
           selector: "#qi_3"
-          value: $TOPIC
-          required: true
-          options:
-            "0_AGRICULTURE": "AGRICULTURE -- Agriculture"
-            "1_BUDGET/SPENDING": "ARTS AND CULTURE -- Arts and Culture"
-            "2_CANNABIS": "CANNABIS -- Cannabis"
-            "3_CLIMATE CHANGE": "CLIMATE CHANGE -- Climate Change"
-            "4_DEF": "DEF -- Defense"
-            "5_DMV": "DMV -- DMV"
-            "6_ECONOMIC DEVELOPMENT": "ECONOMIC DEVELOPMENT -- Economic Development"
-            "7_EDU": "EDU -- Education and Labor"
-            "8_ENERGY": "ENERGY -- Energy"
-            "9_ENVIRONMENT": "ENVIRONMENT -- Environment"
-            "10_GOV": "GOV -- Governmental Reform"
-            "11_GUNS": "GUNS -- Guns"
-            "12_HIGHER EDUCATION": "HIGHER EDUCATION -- Higher Education"
-            "13_HOUSING": "HOUSING -- Housing"
-            "14_IMMIGRATION": "IMMIGRATION -- Immigration"
-            "15_INT": "INT -- International Relations"
-            "16_JUD": "JUD -- Judiciary"
-            "17_K-12 EDUCATION": "K-12 EDUCATION -- K-12 Education"
-            "18_LABOR": "LABOR -- Labor"
-            "19_MENTAL HEALTH": "MENTAL HEALTH -- Mental Health"
-            "20_PUBLIC SAFETY": "PUBLIC SAFETY -- Public Safety"
-            "21_REPRODUCTIVE RIGHTS": "REPRODUCTIVE RIGHTS -- Reproductive Rights"
-            "22_SOC": "SOC -- Social Issues"
-            "23_SSEC": "SSEC -- Social Security"
-            "24_TAX": "TAX -- Taxes and Trade"
-            "25_TAXATION": "TAXATION -- Taxation"
-            "26_TEL": "TEL -- Telecommunications"
-            "27_TRANSPORTATION": "TRANSPORTATION -- Transportation"
-            "28_UNEMPLOYMENT": "UNEMPLOYMENT -- Unemployment"
-            "29_VETERANS SERVICES": "VETERANS SERVICES -- Veterans Services"
-            "30_WELFARE": "WELFARE -- Welfare"
-            "31_HEALTH CARE": "HEALTH CARE -- Health care"
+          value: "No"
+          required: false
     - fill_in:
-        - name: "qi_7"
-          selector: "#qi_7"
+        - name: "qi_6"
+          selector: "#qi_6"
           value: $MESSAGE
           required: true
+          options:
+            max_length: 4000
+    # A reCAPTCHA checkbox loads after the page; without it Submit raises
+    # "CAPTCHA is required".
+    - find:
+        - selector: ".g-recaptcha[data-sitekey]"
+    - recaptcha:
+        - value: true
+          recaptcha_selector: ".g-recaptcha"
+          callback: "captchaSuccess"
     - click_on:
-        - name: "btn_submit"
-          value: "Submit"
+        - value: "Submit"
           selector: "#btn_submit"
-        - name: "btn_rev_submit"
-          value: "Submit"
+    - click_on:
+        - value: "Submit"
           selector: "#btn_rev_submit"
   success:
     alert:

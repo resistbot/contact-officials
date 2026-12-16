@@ -1,106 +1,109 @@
+# The governor's form is an Adobe adaptive form. Element ids are generated and
+# change when the form is edited, so fields are selected by name. The reCAPTCHA
+# loads from recaptcha.net with no data-sitekey on the page, and the form takes
+# the token through the widget's JS callback rather than the response textarea,
+# so both the site key and a callback that hands the token to the form are set.
+# On success the form is replaced by a div.tyMessage.
 contact_form:
   steps:
-    - visit: "https://www.governor.pa.gov/contact/#OnlineForm"
-    - select:
-        - name: "nf-field-7071"
-          selector: "#nf-field-7071"
-          value: $NAME_PREFIX
-          options:
-            "Mr.": "Mr."
-            "Mrs.": "Mrs."
-            "Miss": "Miss"
-            "Ms.": "Ms"
-            "Dr.": "Dr."
-            "Prof.": "Prof."
-            "Rev.": "Rev."
-            "Other": "Other"
+    - visit: "https://www.pa.gov/form/governor/contact.html"
+    - find:
+        - selector: "input[name='firstName']"
     - fill_in:
-        - name: "nf-field-7081"
-          selector: "#nf-field-7081"
+        - name: "prefix"
+          selector: "input[name='prefix']"
+          value: $NAME_PREFIX
+          required: false
+        - name: "firstName"
+          selector: "input[name='firstName']"
           value: $NAME_FIRST
           required: true
-          options:
-            max_length: 100
-        - name: "nf-field-7091"
-          selector: "#nf-field-7091"
+        - name: "lastName"
+          selector: "input[name='lastName']"
           value: $NAME_LAST
           required: true
-          options:
-            max_length: 100
-        - name: "nf-field-7111"
-          selector: "#nf-field-7111"
-          value: "$ADDRESS_STREET"
+        - name: "streetAddress"
+          selector: "input[name='streetAddress']"
+          value: $ADDRESS_STREET
           required: true
-          options:
-            max_length: 100
-        - name: "nf-field-7121"
-          selector: "#nf-field-7121"
-          value: "$ADDRESS_CITY"
+        - name: "city"
+          selector: "input[name='city']"
+          value: $ADDRESS_CITY
           required: true
-          options:
-            max_length: 100
+        - name: "zip"
+          selector: "input[name='zip']"
+          value: $ADDRESS_ZIP5
+          required: true
+        - name: "email"
+          selector: "input[name='email']"
+          value: $EMAIL
+          required: true
+        - name: "phoneNumber1"
+          selector: "input[name='phoneNumber1']"
+          value: $PHONE
+          required: true
+        - name: "comments"
+          selector: "textarea[name='comments']"
+          value: $MESSAGE
+          required: true
     - select:
-        - name: "nf-field-7131"
-          selector: "#nf-field-7131"
-          value: "$ADDRESS_STATE_POSTAL_ABBREV"
+        - name: "state"
+          selector: "select[name='state']"
+          value: "$ADDRESS_STATE_FULL"
           required: true
           options:
-            "AL": "Alabama"
-            "AK": "Alaska"
-            "AZ": "Arizona"
-            "AR": "Arkansas"
-            "CA": "California"
-            "CO": "Colorado"
-            "CT": "Connecticut"
-            "DE": "Delaware"
-            "FL": "Florida"
-            "GA": "Georgia"
-            "HI": "Hawaii"
-            "ID": "Idaho"
-            "IL": "Illinois"
-            "IN": "Indiana"
-            "IA": "Iowa"
-            "KS": "Kansas"
-            "KY": "Kentucky"
-            "LA": "Louisiana"
-            "ME": "Maine"
-            "MD": "Maryland"
-            "MA": "Massachusetts"
-            "MI": "Michigan"
-            "MN": "Minnesota"
-            "MS": "Mississippi"
-            "MO": "Missouri"
-            "MT": "Montana"
-            "NE": "Nebraska"
-            "NV": "Nevada"
-            "NH": "New Hampshire"
-            "NJ": "New Jersey"
-            "NM": "New Mexico"
-            "NY": "New York"
-            "NC": "North Carolina"
-            "ND": "North Dakota"
-            "OH": "Ohio"
-            "OK": "Oklahoma"
-            "OR": "Oregon"
-            "PA": "Pennsylvania"
-            "RI": "Rhode Island"
-            "SC": "South Carolina"
-            "SD": "South Dakota"
-            "TN": "Tennessee"
-            "TX": "Texas"
-            "UT": "Utah"
-            "VT": "Vermont"
-            "VA": "Virginia"
-            "WA": "Washington"
-            "WV": "West Virginia"
-            "WI": "Wisconsin"
-            "WY": "Wyoming"
-            "DC": "Washington DC"
-            "AE": "ARMED FORCES AFRICA \ CANADA \ EUROPE \ MIDDLE EAST"
-            "AA": "ARMED FORCES AMERICA (EXCEPT CANADA)"
-            "AP": "ARMED FORCES PACIFIC"
-        - name: "nf-field-7141"
-          selector: "#nf-field-7141"
+            "alabama": "Alabama"
+            "alaska": "Alaska"
+            "arizona": "Arizona"
+            "arkansas": "Arkansas"
+            "california": "California"
+            "colorado": "Colorado"
+            "connecticut": "Connecticut"
+            "delaware": "Delaware"
+            "florida": "Florida"
+            "georgia": "Georgia"
+            "hawaii": "Hawaii"
+            "idaho": "Idaho"
+            "illinois": "Illinois"
+            "indiana": "Indiana"
+            "iowa": "Iowa"
+            "kansas": "Kansas"
+            "kentucky": "Kentucky"
+            "louisiana": "Louisiana"
+            "maine": "Maine"
+            "maryland": "Maryland"
+            "massachusetts": "Massachusetts"
+            "michigan": "Michigan"
+            "minnesota": "Minnesota"
+            "mississippi": "Mississippi"
+            "missouri": "Missouri"
+            "montana": "Montana"
+            "nebraska": "Nebraska"
+            "nevada": "Nevada"
+            "new hampshire": "New Hampshire"
+            "new jersey": "New Jersey"
+            "new mexico": "New Mexico"
+            "new york": "New York"
+            "north carolina": "North Carolina"
+            "north dakota": "North Dakota"
+            "ohio": "Ohio"
+            "oklahoma": "Oklahoma"
+            "oregon": "Oregon"
+            "pennsylvania": "Pennsylvania"
+            "rhode island": "Rhode Island"
+            "south carolina": "South Carolina"
+            "south dakota": "South Dakota"
+            "tennessee": "Tennessee"
+            "texas": "Texas"
+            "utah": "Utah"
+            "vermont": "Vermont"
+            "virginia": "Virginia"
+            "washington": "Washington"
+            "west virginia": "West Virginia"
+            "wisconsin": "Wisconsin"
+            "wyoming": "Wyoming"
+        - name: "county"
+          selector: "select[name='county']"
           value: "$ADDRESS_COUNTY"
           required: true
           options:
@@ -172,77 +175,58 @@ contact_form:
             "westmoreland": "Westmoreland"
             "wyoming": "Wyoming"
             "york": "York"
-    - fill_in:
-        - name: "zip"
-          selector: "#nf-field-7151"
-          value: $ADDRESS_ZIP5
+        - name: "messageTopic"
+          selector: "select[name='messageTopic']"
+          value: "$TOPIC"
           required: true
           options:
-            max_length: 5
-        - name: "email"
-          selector: "#nf-field-7161"
-          value: "$EMAIL"
-          required: true
-        - name: "phone"
-          selector: "#nf-field-7171"
-          value: $PHONE
-          required: true
-    - select:
-        - name: "nf-field-7201"
-          selector: "#nf-field-7201"
-          value: "Other"
-          required: true
-          options:
+            "aging": "Aging"
             "agriculture": "Agriculture"
-            "animal-welfare": "Animal welfare"
+            "animal welfare": "Animal welfare"
             "banking": "Banking"
             "broadband": "Broadband"
-            "child-custody": "Child custody"
-            "correctional-services": "Correctional services"
-            "criminal-justice": "Criminal justice"
+            "child custody": "Child custody"
+            "correctional services": "Correctional services "
+            "criminal justice": "Criminal justice"
             "disabilities": "Disabilities"
-            "early-childhood-education-pre-k": "Early childhood education/Pre-K"
-            "economic-development": "Economic development"
-            "education-k-12": "Education (K-12)"
-            "emergency-preparedness": "Emergency preparedness"
+            "early childhood education/pre-k": "Early childhood education/Pre-K"
+            "economic development": "Economic development"
+            "education (k-12)": "Education (K-12)"
+            "emergency preparedness": "Emergency preparedness"
             "energy": "Energy"
-            "energy-assistance": "Energy assistance"
+            "energy assistance": "Energy assistance"
             "environment": "Environment"
             "gaming": "Gaming"
+            "greeting/ proclamation request": "Greeting/ Proclamation Request"
             "health": "Health"
-            "health-insurance": "Health insurance"
-            "higher-education": "Higher education"
+            "health insurance": "Health Insurance"
+            "higher education": "Higher education"
             "housing": "Housing"
-            "human-rights": "Human rights"
-            "human-services": "Human services"
+            "human services": "Human services"
             "infrastructure": "Infrastructure"
-            "insurance-any-kind-except-health": "Insurance (any kind except health)"
+            "insurance (any kind except health)": "Insurance (any kind except health)"
             "jobs": "Jobs"
             "legislation": "Legislation"
-            "lgbt-issues": "LGBT issues"
-            "military-veterans-affairs": "Military/veterans affairs"
+            "lgbtq issues": "LGBTQ issues"
+            "military/veterans affairs": "Military/veterans affairs"
             "other": "Other"
-            "parks-and-recreation": "Parks and recreation"
-            "public-safety": "Public safety"
-            "public-utilities": "Public utilities"
+            "parks and recreation": "Parks and recreation"
+            "public safety": "Public safety"
+            "public utilities": "Public utilities"
+            "stakeholder outreach": "Stakeholder Outreach"
             "taxes": "Taxes"
             "tourism": "Tourism"
             "transportation": "Transportation"
             "unemployment": "Unemployment"
-            "women-s-issues": "Women’s issues"
-    - fill_in:
-        - name: "nf-field-7211"
-          selector: "#nf-field-7211"
-          value: "$MESSAGE"
-          required: true
-          options:
-            max_length: 1000
+            "voting": "Voting"
+            "women's issues": "Women's issues"
+    - recaptcha:
+        - value: true
+          recaptcha_site_key: "6LflQ-QpAAAAABoWUIiqHf1LFBKhAcEmmRqDN4EO"
+          callback: "(t=>guideBridge.getFormModel().getElement(document.querySelector('[data-cmp-is=adaptiveFormRecaptcha]').id).dispatch(new FormView.Actions.UIChange({value:t})))"
     - click_on:
         - value: "Submit"
-          selector: "#nf-field-7221"
-    # The submit button on the page changes to "processing" for a substantial length of time.  An unscientific test averaged about 10 seconds before the success message appears.  A 20 second delay seems to be a reasonable compromise between speed and ensuring success.
-    - wait:
-        - value: 10
+          selector: "button.cmp-adaptiveform-button__widget[type='submit']"
   success:
-    body:
-      contains: "Your form has been successfully submitted."
+    selector: ".tyMessage"
+    timeout: 30

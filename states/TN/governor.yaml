@@ -1,7 +1,7 @@
 contact_form:
   steps:
-    # Main page is found here; https://www.tn.gov/governor/contact-us.html.  The form is inside of an iframe, accessed by the link below.
-    - visit: "https://iqconnect.lmhostediq.com/iqextranet/EForm.aspx?__cid=FSL_TN_DFA&__fid=100000"
+    # The form on https://www.tn.gov/governor/contact-us/share-opinion.html is this page in an iframe.
+    - visit: "https://iqconnect.tn.gov/iqextranet/EForm.aspx?__cid=FSL_TN_DFA&__fid=100000"
     - fill_in:
         - name: "qi_1_first_name"
           selector: "#qi_1_first_name"
@@ -100,20 +100,42 @@ contact_form:
         - name: "qi_1_hphone"
           selector: "#qi_1_hphone"
           value: ""
-        - name: "qi_2"
-          selector: "#qi_2"
-          value: $SUBJECT
-          options:
-            max_length: 53
         - name: "qi_3"
           selector: "#qi_3"
+          value: $SUBJECT
+          required: true
+        # The comments box takes at most 500 characters.
+        - name: "qi_4"
+          selector: "#qi_4"
           value: $MESSAGE
+          required: true
           options:
-            max_length: 10000 ## How generous.
-    - javascript:
-        - value: "document.getElementById('qi_6').value = new Date().toLocaleDateString();"
-    - recaptcha:
-        - value: true
+            max_length: 500
+    - select:
+        - name: "qi_2"
+          selector: "#qi_2"
+          value: $TOPIC
+          required: true
+          options:
+            "0_Children's Services": "Children's Services"
+            "1_Correction, Parole, and Judiciary": "Correction, Parole, and Judiciary"
+            "2_Education": "Education"
+            "3_Education Freedom Act (School Choice)": "Education Freedom Act (School Choice)"
+            "4_Elections and Voting": "Elections and Voting"
+            "5_Emergency Management": "Emergency Management"
+            "6_Environment, Conservation, and Energy": "Environment, Conservation, and Energy"
+            "7_Faith Based or Social": "Faith Based or Social"
+            "8_Federal": "Federal"
+            "9_Government Operations and Oversight": "Government Operations and Oversight"
+            "10_Health and Healthcare Licensure": "Health and Healthcare Licensure"
+            "11_Higher Education": "Higher Education"
+            "12_Jobs and Economic Development": "Jobs and Economic Development"
+            "13_Local Issues": "Local Issues"
+            "14_Mental Health and Substance Abuse": "Mental Health and Substance Abuse"
+            "15_Military and Veterans": "Military and Veterans"
+            "16_Safety and Homeland Security": "Safety and Homeland Security"
+            "17_TennCare and Human Services": "TennCare and Human Services"
+            "18_Transportation, Roads, and Infrastructure": "Transportation, Roads, and Infrastructure"
     - click_on:
         - value: "Send"
           selector: "#btn_submit"

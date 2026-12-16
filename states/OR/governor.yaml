@@ -88,27 +88,6 @@ contact_form:
           selector: "#homephone"
           value: $PHONE
           required: true
-    # As there is no 'other' choice, here we are entering a random option.
-    - select:
-        - name: "issue"
-          selector: "#issue"
-          value: $TOPIC
-          required: true
-          options:
-            "Agriculture and Animal Welfare": "AG"
-            "Economy and Jobs": "ECO"
-            "Education": "EDU"
-            "Energy": "ENG"
-            "Federal Issues": "FED"
-            "Health Care": "HC"
-            "Human and Social Services": "HSS"
-            "Immigration and Diversity": "DIV"
-            "Military and Emergency Management": "MIL"
-            "Natural Resources and Wildlife": "NAT"
-            "Public Employee Benefits": "BENE"
-            "Public Safety": "PS"
-            "Taxes": "TAX"
-            "Transportation": "TRANS"
     - fill_in:
         - name: "messagebody"
           selector: "#messagebody"
