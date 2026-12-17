@@ -97,9 +97,11 @@ contact_form:
           selector: "#qi_1_email"
           value: $EMAIL
           required: true
+        # Phone became required in Dec 2026.
         - name: "qi_1_hphone"
           selector: "#qi_1_hphone"
-          value: ""
+          value: $PHONE
+          required: true
         - name: "qi_3"
           selector: "#qi_3"
           value: $SUBJECT

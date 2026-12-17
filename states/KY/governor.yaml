@@ -1,142 +1,124 @@
+# Beshear's contact form moved off governor.ky.gov (the old SharePoint page is
+# gone) to the Kentucky constituent services app at ppc.ky.gov, linked from the
+# governor's "Contact Us" and "Send an Email" links. It's an Angular form: most
+# fields have ids, but the address block only has formcontrolname attributes.
+# There's a visible reCAPTCHA v2 above the Submit button.
 contact_form:
-  steps:
-    - visit: "https://governor.ky.gov/contact/contact-us"
-    - select:
-      - name: "ctl00$ctl00$m$g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70$ddlPrefix"
-        selector: "#ctl00_ctl00_m_g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70_ddlPrefix"
-        value: $NAME_PREFIX
-        required: false
-        options:
-          "Adm.": "Adm."
-          "Brigadier General": "Brigadier General"
-          "Col.": "Col."
-          "General": "General"
-          "Judge": "Judge"
-          "Lt. Col.": "Lt. Col."
-          "Mayor": "Mayor"
-          "Mr.": "Mr."
-          "Mrs.": "Mrs."
-          "Pastor": "Pastor"
-          "Pvt.": "Pvt."
-          "Senator": "Senator"
-          "The Honorable": "The Honorable"
-          "Admiral and Mrs.": "Admiral and Mrs."
-          "Capt.": "Capt."
-          "Dr.": "Dr."
-          "His Excellency": "His Excellency"
-          "Lt.": "Lt."
-          "Major": "Major"
-          "Miss": "Miss"
-          "Mr. and Mrs.": "Mr. and Mrs."
-          "Ms.": "Ms."
-          "PFC": "PFC"
-          "Reverend": "Reverend"
-    - fill_in:
-      - name: "ctl00$ctl00$m$g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70$txtFirstName"
-        selector: "#ctl00_ctl00_m_g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70_txtFirstName"
-        value: $NAME_FIRST
-        required: true
-      - name: "ctl00$ctl00$m$g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70$txtLastName"
-        selector: "#ctl00_ctl00_m_g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70_txtLastName"
-        value: $NAME_LAST
-        required: true
-      - name: "ctl00$ctl00$m$g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70$txtAddress1"
-        selector: "#ctl00_ctl00_m_g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70_txtAddress1"
-        value: $ADDRESS_STREET
-        required: true
-      - name: "ctl00$ctl00$m$g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70$txtCity"
-        selector: "#ctl00_ctl00_m_g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70_txtCity"
-        value: $ADDRESS_CITY
-        required: true
-    - select:
-      - name: "ctl00$ctl00$m$g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70$ddlState"
-        selector: "#ctl00_ctl00_m_g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70_ddlState"
-        value: $ADDRESS_STATE_POSTAL_ABBREV
-        required: true
-        options:
-          "AL": "Alabama"
-          "AK": "Alaska"
-          "AZ": "Arizona"
-          "AR": "Arkansas"
-          "CA": "California"
-          "CO": "Colorado"
-          "CT": "Connecticut"
-          "DE": "Delaware"
-          "DC": "District Of Columbia"
-          "FL": "Florida"
-          "GA": "Georgia"
-          "HI": "Hawaii"
-          "ID": "Idaho"
-          "IL": "Illinois"
-          "IN": "Indiana"
-          "IA": "Iowa"
-          "KS": "Kansas"
-          "KY": "Kentucky"
-          "LA": "Louisiana"
-          "ME": "Maine"
-          "MD": "Maryland"
-          "MA": "Massachusetts"
-          "MI": "Michigan"
-          "MN": "Minnesota"
-          "MS": "Mississippi"
-          "MO": "Missouri"
-          "MT": "Montana"
-          "NE": "Nebraska"
-          "NV": "Nevada"
-          "NH": "New Hampshire"
-          "NJ": "New Jersey"
-          "NM": "New Mexico"
-          "NY": "New York"
-          "NC": "North Carolina"
-          "ND": "North Dakota"
-          "OH": "Ohio"
-          "OK": "Oklahoma"
-          "OR": "Oregon"
-          "PA": "Pennsylvania"
-          "RI": "Rhode Island"
-          "SC": "South Carolina"
-          "SD": "South Dakota"
-          "TN": "Tennessee"
-          "TX": "Texas"
-          "UT": "Utah"
-          "VT": "Vermont"
-          "VA": "Virginia"
-          "WA": "Washington"
-          "WV": "West Virginia"
-          "WI": "Wisconsin"
-          "WY": "Wyoming"
-          "AS": "American Samoa"
-          "GU": "Guam"
-          "MP": "Northern Mariana Islands"
-          "PR": "Puerto Rico"
-          "UM": "U.S. Minor Outlying Islands"
-          "VI": "U.S. Virgin Islands"
-    - fill_in:
-      - name: "ctl00$ctl00$m$g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70$txtZip"
-        selector: "#ctl00_ctl00_m_g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70_txtZip"
-        value: $ADDRESS_ZIP5
-        required: true
-      - name: "ctl00$ctl00$m$g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70$txtPhone"
-        selector: "#ctl00_ctl00_m_g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70_txtPhone"
-        value: $PHONE
-        required: true
-      - name: "ctl00$ctl00$m$g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70$txtEmail"
-        selector: "#ctl00_ctl00_m_g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70_txtEmail"
-        value: $EMAIL
-        required: true
-      - name: "ctl00$ctl00$m$g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70$txtSubject"
-        selector: "#ctl00_ctl00_m_g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70_txtSubject"
-        value: $SUBJECT
-        required: true
-      - name: "ctl00$ctl00$m$g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70$txtComment"
-        selector: "#ctl00_ctl00_m_g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70_txtComment"
-        value: $MESSAGE
-        required: true
-    - recaptcha:
-      - value: true
-    - click_on:
-      - name: "ctl00$ctl00$m$g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70$btnSubmit"
-        selector: "#ctl00_ctl00_m_g_198f0feb_44a2_4977_a8e5_ea4d99aa3b70_btnSubmit"
-  success:
-    body:
-      contains: "Your email was successfully sent."
+    steps:
+        - visit: "https://ppc.ky.gov/cservices/constituent-services"
+        - find:
+              - selector: "#firstName"
+        - fill_in:
+              - name: "firstName"
+                selector: "#firstName"
+                value: $NAME_FIRST
+                required: true
+              - name: "lastName"
+                selector: "#lastName"
+                value: $NAME_LAST
+                required: true
+              - name: "address"
+                selector: "input[formcontrolname='address']"
+                value: $ADDRESS_STREET
+                required: true
+              - name: "zip"
+                selector: "input[formcontrolname='zip']"
+                value: $ADDRESS_ZIP5
+                required: true
+              - name: "city"
+                selector: "input[formcontrolname='city']"
+                value: $ADDRESS_CITY
+                required: true
+        - select:
+              - name: "state"
+                selector: "select[formcontrolname='state']"
+                value: $ADDRESS_STATE_POSTAL_ABBREV
+                required: true
+                options:
+                    "AL": "Alabama"
+                    "AK": "Alaska"
+                    "AZ": "Arizona"
+                    "AR": "Arkansas"
+                    "CA": "California"
+                    "CO": "Colorado"
+                    "CT": "Connecticut"
+                    "DE": "Delaware"
+                    "DC": "District Of Columbia"
+                    "FL": "Florida"
+                    "GA": "Georgia"
+                    "HI": "Hawaii"
+                    "ID": "Idaho"
+                    "IL": "Illinois"
+                    "IN": "Indiana"
+                    "IA": "Iowa"
+                    "KS": "Kansas"
+                    "KY": "Kentucky"
+                    "LA": "Louisiana"
+                    "ME": "Maine"
+                    "MD": "Maryland"
+                    "MA": "Massachusetts"
+                    "MI": "Michigan"
+                    "MN": "Minnesota"
+                    "MS": "Mississippi"
+                    "MO": "Missouri"
+                    "MT": "Montana"
+                    "NE": "Nebraska"
+                    "NV": "Nevada"
+                    "NH": "New Hampshire"
+                    "NJ": "New Jersey"
+                    "NM": "New Mexico"
+                    "NY": "New York"
+                    "NC": "North Carolina"
+                    "ND": "North Dakota"
+                    "OH": "Ohio"
+                    "OK": "Oklahoma"
+                    "OR": "Oregon"
+                    "PA": "Pennsylvania"
+                    "RI": "Rhode Island"
+                    "SC": "South Carolina"
+                    "SD": "South Dakota"
+                    "TN": "Tennessee"
+                    "TX": "Texas"
+                    "UT": "Utah"
+                    "VT": "Vermont"
+                    "VA": "Virginia"
+                    "WA": "Washington"
+                    "WV": "West Virginia"
+                    "WI": "Wisconsin"
+                    "WY": "Wyoming"
+                    "AS": "American Samoa"
+                    "GU": "Guam"
+                    "MP": "Northern Mariana Islands"
+                    "PR": "Puerto Rico"
+                    "UM": "U.S. Minor Outlying Islands"
+                    "VI": "U.S. Virgin Islands"
+        - fill_in:
+              - name: "phoneNumber"
+                selector: "#phoneNumber"
+                value: $PHONE
+                required: true
+              - name: "emailAddress"
+                selector: "#emailAddress"
+                value: $EMAIL
+                required: true
+              - name: "subject"
+                selector: "#subject"
+                value: $SUBJECT
+                required: true
+              - name: "comment"
+                selector: "#comment"
+                value: $MESSAGE
+                required: true
+        # The Angular page registers its reCAPTCHA callback through
+        # grecaptcha.render (no data-callback attribute) and won't enable the
+        # submit until that callback runs, so find it in ___grecaptcha_cfg
+        # and hand it the solved token.
+        - recaptcha:
+              - value: true
+                callback: '(function(t){var f=null;(function w(o,d){if(f||!o||d>5)return;for(var k in o){var v=o[k];if(v&&typeof v==="object"){if(typeof v.callback==="function"){f=v.callback;return}w(v,d+1)}}})(window.___grecaptcha_cfg&&___grecaptcha_cfg.clients,0);if(f)f(t);return !!f})'
+        - click_on:
+              - value: "Submit"
+                selector: "button.btn.btn-primary"
+    success:
+        body:
+            contains: "Your request was submitted successfully"
