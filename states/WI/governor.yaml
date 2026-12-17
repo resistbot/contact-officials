@@ -4,7 +4,8 @@
 # ("Submit"). All three use the same button. Field ids are random GUIDs per
 # load, so a JS step tags each field with its label text (data-mercury-field).
 # State is a type-ahead widget: type, then click the highlighted option.
-# No confirmation text is known yet, so success is the submit button going away.
+# Submit opens an "Are you sure?" modal; after confirming, a second modal says
+# "Form submitted successfully." The Submit button stays on the page behind it.
 contact_form:
   steps:
     - visit: "https://wi.accessgov.com/public/Forms/Page/governor/voice-an-opinion"
@@ -72,6 +73,10 @@ contact_form:
     - click_on:
         - value: "Submit"
           selector: "button.df-save-and-continue-btn"
+    # AccessGov asks "Are you sure you want to submit?" in a modal.
+    - click_on:
+        - value: "Confirm Submit"
+          selector: ".modal-footer button.btn-primary"
   success:
-    selector: "body:not(:has(button.df-save-and-continue-btn))"
-    timeout: 30
+    body:
+      contains: "Form submitted successfully"
