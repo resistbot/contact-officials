@@ -1,13 +1,13 @@
 # Senator Hern (H001082) moved from the House to the Senate; upstream
 # contact-congress still has his House placeholder. The Senate site's contact
-# form is a Gravity Form (id 4) on the home page with a visible reCAPTCHA v2.
+# form is a Gravity Form (id 4) on /share-your-opinion/ with a visible reCAPTCHA v2.
 # The state dropdown uses full state names.
 bioguide: H001082
 contact_form:
     method: post
-    action: "https://www.hern.senate.gov/"
+    action: "https://www.hern.senate.gov/share-your-opinion/"
     steps:
-        - visit: "https://www.hern.senate.gov/"
+        - visit: "https://www.hern.senate.gov/share-your-opinion/"
         - find:
               - selector: "#input_4_5"
         - select:
