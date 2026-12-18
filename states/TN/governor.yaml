@@ -113,6 +113,11 @@ contact_form:
           required: true
           options:
             max_length: 500
+    # The server counts each line break as two characters (CRLF), so a
+    # 500-character letter with paragraphs is rejected as "too long".
+    # Trim until it fits with line breaks counted as two.
+    - javascript:
+        - value: "var t = document.getElementById('qi_4'); while (t.value.replace(/\\r?\\n/g, '\\r\\n').length > 500) { t.value = t.value.slice(0, -1); }"
     - select:
         - name: "qi_2"
           selector: "#qi_2"
